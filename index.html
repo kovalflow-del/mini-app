@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Моё Mini App</title>
+
+  <!-- Официальный скрипт Telegram Mini Apps -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    /* ===== БАЗОВЫЕ СТИЛИ (стиль Apple) ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: #F5F5F7;
+      color: #1D1D1F;
+      overscroll-behavior: none; /* запрет "резинового" скролла */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 20px 16px 32px;
+    }
+
+    /* ===== ЗАГОЛОВОК ===== */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 15px;
+      color: #86868B;
+    }
+
+    /* ===== КАРТОЧКИ ===== */
+    .card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #6E6E73;
+      line-height: 1.5;
+    }
+
+    /* ===== КНОПКА ===== */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: #0071E3;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      margin-bottom: 12px;
+    }
+
+    .btn:active {
+      background: #005BB5;
+      transform: scale(0.98);
+    }
+
+    .btn.secondary {
+      background: #FFFFFF;
+      color: #0071E3;
+      border: 1px solid #D2D2D7;
+    }
+
+    .btn.secondary:active {
+      background: #F5F5F7;
+    }
+
+    /* ===== ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ===== */
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0071E3, #64D2FF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info .name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .profile-info .username {
+      font-size: 13px;
+      color: #86868B;
+    }
+
+    /* ===== РЕЗУЛЬТАТ КЛИКА ===== */
+    #result {
+      text-align: center;
+      font-size: 15px;
+      color: #0071E3;
+      font-weight: 500;
+      margin-top: 8px;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Профиль пользователя Telegram -->
+  <div class="profile" id="profile" style="display: none;">
+    <div class="avatar" id="avatar">?</div>
+    <div class="profile-info">
+      <div class="name" id="userName">Гость</div>
+      <div class="username" id="userUsername"></div>
+    </div>
+  </div>
+
+  <header>
+    <h1>Моё Mini App</h1>
+    <p>Тестовый прототип идеи</p>
+  </header>
+
+  <div class="card">
+    <h2>👋 Привет!</h2>
+    <p>Это твой первый прототип внутри Telegram. Нажми на кнопку ниже — и посмотри, что произойдёт.</p>
+  </div>
+
+  <button class="btn" id="mainButton">Нажми меня</button>
+  <button class="btn secondary" id="hapticButton">Вибрация (Haptic)</button>
+
+  <div id="result"></div>
+
+  <script>
+    // ============================================
+    // 1. ПОДКЛЮЧЕНИЕ К TELEGRAM
+    // ============================================
+    // Telegram кладёт в window объект Telegram.WebApp
+    const tg = window.Telegram ? window.Telegram.WebApp : null;
+
+    if (tg) {
+      // Разворачиваем приложение на весь экран
+      tg.expand();
+
+      // Сообщаем Telegram, что приложение готово
+      tg.ready();
+
+      // Красим верхнюю панель под цвет фона
+      tg.setHeaderColor('#F5F5F7');
+
+      // Запрещаем закрывать свайпом вниз (только если API доступен)
+      if (tg.disableVerticalSwipes) {
+        tg.disableVerticalSwipes();
+      }
+
+      // ============================================
+      // 2. ПОКАЗЫВАЕМ ДАННЫЕ ПОЛЬЗОВАТЕЛЯ
+      // ============================================
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+      if (user) {
+        document.getElementById('profile').style.display = 'flex';
+
+        const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+        document.getElementById('userName').textContent = fullName || 'Пользователь';
+
+        if (user.username) {
+          document.getElementById('userUsername').textContent = '@' + user.username;
+        }
+
+        // Аватарка: если есть фото — показываем, иначе — первая буква имени
+        const avatarEl = document.getElementById('avatar');
+        if (user.photo_url) {
+          avatarEl.innerHTML = `<img src="${user.photo_url}" alt="avatar" />`;
+        } else {
+          avatarEl.textContent = (user.first_name || '?').charAt(0).toUpperCase();
+        }
+      }
+    } else {
+      // Мы открыли файл НЕ внутри Telegram — показываем заглушку
+      document.getElementById('result').textContent =
+        '⚠️ Открой этот файл внутри Telegram, чтобы увидеть все функции.';
+    }
+
+    // ============================================
+    // 3. ОБРАБОТЧИКИ КНОПОК
+    // ============================================
+    const resultEl = document.getElementById('result');
+
+    document.getElementById('mainButton').addEventListener('click', () => {
+      resultEl.textContent = '✅ Кнопка работает! Идея жива.';
+
+      // Если есть Telegram — покажем всплывающее сообщение
+      if (tg && tg.showAlert) {
+        tg.showAlert('Привет из Telegram Mini App! 🎉');
+      }
+
+      // Лёгкая вибрация (если поддерживается)
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('medium');
+      }
+    });
+
+    document.getElementById('hapticButton').addEventListener('click', () => {
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.notificationOccurred('success');
+        resultEl.textContent = '📳 Вибрация отправлена!';
+      } else {
+        resultEl.textContent = 'Вибрация доступна только внутри Telegram.';
+      }
+    });
+  </script>
+</body>
+</html>
