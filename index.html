@@ -3,3949 +3,3962 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-
-<meta name="theme-color" content="#090A0F">
-
-<title>APEX // DUEL</title>
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0D0B1E">
+<title>AURELIA — Beverly Hills Club</title>
 
 <style>
-:root {
-    --bg: #090A0F;
-    --panel: #11141e;
-    --cyan: #00F0FF;
-    --pink: #FF0055;
-    --gold: #FFD700;
-    --green: #51FFAB;
-    --text: #F4F7FF;
-    --muted: #858DA4;
-    --line: rgba(255,255,255,.085);
-    --glass: rgba(18,22,33,.82);
-}
-
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-html {
-    background: var(--bg);
-    color-scheme: dark;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-    background:
-        radial-gradient(ellipse at 85% 0%, #00f0ff0c, transparent 42%),
-        radial-gradient(ellipse at 0% 55%, #ff005508, transparent 42%),
-        var(--bg);
-    color: var(--text);
-    font-family: Arial, "Segoe UI", sans-serif;
-    overflow-x: hidden;
-    overscroll-behavior: none;
-    user-select: none;
-    -webkit-user-select: none;
-    font-variant-numeric: tabular-nums;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: .28;
-    background-image:
-        linear-gradient(135deg, #ffffff04 25%, transparent 25%),
-        linear-gradient(315deg, #ffffff04 25%, transparent 25%);
-    background-size: 6px 6px;
-}
-
-button {
-    border: 0;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-        transform .14s ease,
-        background .2s,
-        box-shadow .2s,
-        border-color .2s,
-        opacity .2s;
-}
-
-button:active:not(:disabled) {
-    transform: scale(.96);
-}
-
-button:disabled {
-    opacity: .35;
-    cursor: default;
-}
-
-button:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 4px;
-}
-
-h1, h2, h3, p {
-    margin: 0;
-}
-
-svg {
-    display: block;
-}
-
-.hidden {
-    display: none !important;
-}
-
-#app {
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
-    position: relative;
-    padding:
-        calc(16px + env(safe-area-inset-top))
-        17px
-        calc(30px + env(safe-area-inset-bottom));
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 100;
-    pointer-events: none;
-}
-
-/* ШАПКА */
-
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: 1;
-}
-
-.avatar {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border: 1px solid #00f0ff70;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #173a47, #101520);
-    display: grid;
-    place-items: center;
-    color: var(--cyan);
-    font-size: 15px;
-    font-weight: 900;
-    box-shadow: 0 0 20px #00f0ff10;
-    overflow: hidden;
-}
-
-.avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.profile-info {
-    min-width: 0;
-}
-
-.profile-name {
-    font-size: 14px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.profile-rank {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1.3px;
-    margin-top: 5px;
-    font-weight: 700;
-}
-
-.online {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--green);
-    margin-right: 4px;
-}
-
-.wallet {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 12px;
-    background: #ffd7000c;
-    border: 1px solid #ffd70025;
-    border-radius: 13px;
-    font-weight: 900;
-    font-size: 15px;
-    color: var(--gold);
-    white-space: nowrap;
-}
-
-.coin {
-    display: inline-grid;
-    place-items: center;
-    width: 19px;
-    height: 19px;
-    border: 2px solid var(--gold);
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 900;
-    color: var(--gold);
-}
-
-.sound {
-    width: 41px;
-    height: 41px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    background: #ffffff06;
-    border-radius: 13px;
-    color: var(--cyan);
-}
-
-.sound.off {
-    color: var(--muted);
-}
-
-/* ЭКРАНЫ */
-
-.screen {
-    animation: enter .34s ease both;
-}
-
-@keyframes enter {
-    from {
-        opacity: 0;
-        transform: translateY(13px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.glass {
-    background: var(--glass);
-    border: 1px solid var(--line);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 21px;
-    box-shadow:
-        inset 0 1px 0 #ffffff05,
-        0 12px 35px #00000016;
-}
-
-/* ГЛАВНЫЙ БАННЕР */
-
-.hero {
-    height: 184px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 23px;
-    background:
-        radial-gradient(ellipse at 80% 75%, #00f0ff23, transparent 60%),
-        linear-gradient(135deg, #141a27, #0c1019 60%, #131b24);
-    border: 1px solid #00f0ff25;
-    margin-bottom: 20px;
-}
-
-.hero::before {
-    position: absolute;
-    content: "";
-    inset: 0;
-    background:
-        repeating-linear-gradient(
-            -60deg,
-            transparent 0,
-            transparent 24px,
-            #ffffff03 25px,
-            #ffffff03 26px
-        );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 21px;
-    pointer-events: none;
-}
-
-.eyebrow {
-    color: var(--cyan);
-    font-weight: 800;
-    font-size: 10px;
-    letter-spacing: 2.8px;
-}
-
-.logo {
-    font-size: clamp(37px, 10vw, 49px);
-    font-weight: 1000;
-    font-style: italic;
-    letter-spacing: -2.5px;
-    line-height: .98;
-    margin-top: 10px;
-    text-shadow: 0 4px 20px #000;
-}
-
-.logo span {
-    color: var(--cyan);
-    text-shadow: 0 0 25px #00f0ff40;
-}
-
-.hero-sub {
-    color: #a6b1c6;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 9px;
-    font-weight: 700;
-}
-
-.car-art {
-    width: 79%;
-    position: absolute;
-    right: -12px;
-    bottom: -2px;
-    filter: drop-shadow(0 0 10px #00f0ff22);
-}
-
-.hero-badge {
-    position: absolute;
-    bottom: 15px;
-    left: 20px;
-    font-size: 9px;
-    letter-spacing: 1.1px;
-    font-weight: 800;
-    color: #b8c4d7;
-    background: #090a0f80;
-    border: 1px solid #ffffff15;
-    padding: 6px 9px;
-    border-radius: 7px;
-    z-index: 3;
-}
-
-/* СТАТИСТИКА */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-bottom: 23px;
-    padding: 15px 0;
-}
-
-.stat {
-    text-align: center;
-}
-
-.stat + .stat {
-    border-left: 1px solid var(--line);
-}
-
-.stat strong {
-    display: block;
-    font-size: 22px;
-    font-weight: 900;
-    margin-bottom: 5px;
-}
-
-.stat small {
-    font-size: 10px;
-    color: var(--muted);
-    font-weight: 700;
-    letter-spacing: .8px;
-}
-
-.cyan {
-    color: var(--cyan);
-}
-
-.pink {
-    color: var(--pink);
-}
-
-.gold {
-    color: var(--gold);
-}
-
-/* ВЫБОР РЕЖИМА */
-
-.section-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 21px 2px 11px;
-    gap: 8px;
-}
-
-.section-title h3 {
-    font-size: 12px;
-    letter-spacing: 1.7px;
-    font-weight: 900;
-}
-
-.section-title span {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.game-card {
-    width: 100%;
-    min-height: 91px;
-    display: flex;
-    align-items: center;
-    text-align: left;
-    gap: 13px;
-    position: relative;
-    padding: 15px;
-    margin-bottom: 11px;
-    overflow: hidden;
-    background:
-        linear-gradient(110deg, #151a26, #10131c);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-}
-
-.game-card::after {
-    content: "";
-    position: absolute;
-    width: 100px;
-    height: 150px;
-    background: var(--accent);
-    filter: blur(65px);
-    opacity: .09;
-    right: -20px;
-    pointer-events: none;
-}
-
-.game-card.selected {
-    border-color: var(--accent);
-    box-shadow:
-        0 0 22px color-mix(in srgb, var(--accent) 10%, transparent),
-        inset 3px 0 0 var(--accent);
-}
-
-.game-card.selected .arrow {
-    color: var(--accent);
-}
-
-.game-card:hover {
-    border-color: var(--accent);
-}
-
-.game-icon {
-    width: 53px;
-    height: 53px;
-    flex-shrink: 0;
-    border-radius: 15px;
-    background: #ffffff05;
-    border: 1px solid #ffffff10;
-    display: grid;
-    place-items: center;
-    color: var(--accent);
-}
-
-.game-icon svg {
-    width: 30px;
-    height: 30px;
-    filter: drop-shadow(0 0 6px currentColor);
-}
-
-.game-info {
-    flex: 1;
-}
-
-.game-info b {
-    font-weight: 900;
-    font-size: 14px;
-    display: block;
-    margin-bottom: 6px;
-    letter-spacing: .2px;
-}
-
-.game-info small {
-    display: block;
-    font-size: 11px;
-    line-height: 1.45;
-    color: var(--muted);
-}
-
-.arrow {
-    color: #485269;
-    font-weight: 900;
-    font-size: 23px;
-}
-
-/* ПЕРЕКЛЮЧАТЕЛИ */
-
-.switcher {
-    display: grid;
-    gap: 7px;
-    padding: 5px;
-    border-radius: 16px;
-    background: #ffffff04;
-    border: 1px solid var(--line);
-}
-
-.switcher.three {
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.switcher.four {
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.option {
-    min-height: 43px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 11px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.option.selected {
-    background: #00f0ff12;
-    border-color: #00f0ff45;
-    color: var(--cyan);
-    box-shadow: inset 0 0 18px #00f0ff08;
-}
-
-#bets .selected {
-    color: var(--gold);
-    background: #ffd70010;
-    border-color: #ffd70040;
-}
-
-#difficulty button[data-diff="2"].selected {
-    color: var(--pink);
-    background: #ff005512;
-    border-color: #ff005550;
-}
-
-.payout {
-    margin: 15px 2px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.payout b {
-    color: var(--gold);
-}
-
-/* КНОПКИ */
-
-.primary {
-    width: 100%;
-    min-height: 61px;
-    padding: 16px;
-    border-radius: 16px;
-    background: linear-gradient(110deg, #00f0ff, #00c9ed);
-    color: #041318;
-    font-size: 16px;
-    font-weight: 1000;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 25px #00f0ff25;
-}
-
-.primary:not(:disabled)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(110deg,
-        transparent 25%,
-        #ffffff65 49%,
-        transparent 72%);
-    transform: translateX(-130%);
-    animation: shine 3.8s infinite;
-    pointer-events: none;
-}
-
-@keyframes shine {
-    0%, 65% {
-        transform: translateX(-130%);
-    }
-    90%, 100% {
-        transform: translateX(130%);
-    }
-}
-
-.pulse {
-    animation: pulse 2.3s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        box-shadow: 0 0 18px #00f0ff25;
-    }
-    50% {
-        box-shadow: 0 0 35px #00f0ff50;
-    }
-}
-
-.secondary {
-    width: 100%;
-    min-height: 53px;
-    padding: 13px;
-    margin-top: 10px;
-    background: #ffffff05;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    color: #aab3c7;
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.danger {
-    background: linear-gradient(110deg, #ff0055, #e00048);
-    color: white;
-    box-shadow: 0 0 30px #ff005530;
-}
-
-.footer {
-    margin: 19px 0 0;
-    text-align: center;
-    color: #606a80;
-    font-size: 10px;
-    line-height: 1.7;
-    letter-spacing: .4px;
-}
-
-/* ПОИСК СОПЕРНИКА */
-
-.search-screen {
-    text-align: center;
-    padding-top: 35px;
-}
-
-.search-screen h2 {
-    font-size: 23px;
-    font-weight: 1000;
-    font-style: italic;
-    letter-spacing: -.5px;
-}
-
-.search-screen p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 12px;
-}
-
-.radar {
-    width: 235px;
-    height: 235px;
-    position: relative;
-    margin: 46px auto;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 1px solid #00f0ff40;
-    background:
-        radial-gradient(circle,
-        #00f0ff14 0 10%,
-        transparent 11% 32%,
-        #00f0ff20 33%,
-        transparent 34% 64%,
-        #00f0ff20 65%,
-        transparent 66%),
-        linear-gradient(90deg,
-        transparent 49.5%,
-        #00f0ff20 50%,
-        transparent 50.5%),
-        linear-gradient(
-        transparent 49.5%,
-        #00f0ff20 50%,
-        transparent 50.5%);
-    box-shadow: 0 0 60px #00f0ff0c;
-}
-
-.radar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-        conic-gradient(
-            transparent 0deg 270deg,
-            #00f0ff09 300deg,
-            #00f0ff65 360deg
-        );
-    animation: rotate 1.15s linear infinite;
-}
-
-@keyframes rotate {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.radar-inner {
-    position: relative;
-    z-index: 2;
-    width: 72px;
-    height: 72px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #101923;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-    font-size: 26px;
-    font-weight: 1000;
-    font-style: italic;
-    box-shadow: 0 0 30px #00f0ff40;
-}
-
-.search-player {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--cyan);
-}
-
-.progress {
-    width: 100%;
-    height: 6px;
-    background: #ffffff0b;
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.progress > div {
-    width: 0;
-    height: 100%;
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
-    border-radius: 10px;
-    transition: background .2s;
-}
-
-/* ЭКРАН ИГРЫ */
-
-.match-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 10px;
-    padding: 16px;
-    margin-bottom: 18px;
-}
-
-.match-player {
-    min-width: 0;
-}
-
-.match-player:last-child {
-    text-align: right;
-}
-
-.match-player b {
-    display: block;
-    font-size: 14px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-}
-
-.match-player small {
-    display: block;
-    font-size: 10px;
-    margin-top: 6px;
-    color: var(--muted);
-}
-
-.vs {
-    font-size: 19px;
-    font-style: italic;
-    font-weight: 1000;
-    color: #697389;
-}
-
-.game-panel {
-    text-align: center;
-    padding: 23px 18px;
-    position: relative;
-    overflow: hidden;
-}
-
-.game-panel h2 {
-    font-size: 21px;
-    font-style: italic;
-    font-weight: 1000;
-    letter-spacing: -.4px;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.55;
-    margin-top: 10px;
-}
-
-.game-label {
-    color: var(--cyan);
-    font-weight: 800;
-    letter-spacing: 2px;
-    font-size: 11px;
-    margin-bottom: 13px;
-}
-
-.game-hint {
-    font-size: 13px;
-    color: var(--muted);
-    min-height: 36px;
-    display: grid;
-    place-items: center;
-    margin: 12px 0;
-    line-height: 1.5;
-}
-
-.game-action {
-    min-height: 76px;
-    font-size: 20px;
-    touch-action: manipulation;
-}
-
-.match-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 17px 2px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.exit {
-    color: #798299;
-    background: none;
-    font-size: 12px;
-    padding: 8px;
-}
-
-/* СЕКУНДОМЕР */
-
-.timer-ring {
-    width: min(246px, 67vw);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    position: relative;
-    margin: 25px auto 20px;
-    display: grid;
-    place-items: center;
-    background:
-        radial-gradient(circle, #0d121c 65%, transparent 66%),
-        repeating-conic-gradient(
-            #00f0ff60 0 1deg,
-            transparent 1deg 6deg
-        );
-    box-shadow:
-        inset 0 0 35px #00f0ff08,
-        0 0 35px #00f0ff08;
-}
-
-.timer-ring::before {
-    position: absolute;
-    content: "";
-    inset: 13px;
-    border: 1px solid #00f0ff24;
-    border-radius: 50%;
-}
-
-.timer-ring.blind {
-    background:
-        radial-gradient(circle, #140e1c 65%, transparent 66%),
-        repeating-conic-gradient(
-            #ff005560 0 1deg,
-            transparent 1deg 6deg
-        );
-    box-shadow: 0 0 35px #ff00551a;
-}
-
-.timer-value {
-    font-size: clamp(45px, 14vw, 61px);
-    font-weight: 1000;
-    letter-spacing: -2px;
-    color: var(--cyan);
-    text-shadow: 0 0 24px #00f0ff45;
-    transition: filter .26s, opacity .26s;
-}
-
-.blind .timer-value {
-    filter: blur(18px);
-    opacity: 0;
-}
-
-.timer-mask {
-    position: absolute;
-    color: var(--pink);
-    font-size: 37px;
-    font-weight: 1000;
-    letter-spacing: 9px;
-    text-shadow: 0 0 25px #ff005590;
-    animation: maskPulse 1.3s infinite alternate;
-}
-
-@keyframes maskPulse {
-    from {
-        opacity: .55;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-/* МАТРИЦА */
-
-.memory-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 800;
-    font-size: 12px;
-    margin: 22px 0 12px;
-}
-
-.matrix {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-    margin: 17px auto;
-    max-width: 340px;
-}
-
-.cell {
-    aspect-ratio: 1;
-    border: 1px solid #ffffff0e;
-    background: #1a2030;
-    border-radius: 10px;
-    position: relative;
-    transition: background .12s, box-shadow .12s, transform .12s;
-    padding: 0;
-}
-
-.cell:disabled {
-    opacity: 1;
-}
-
-.cell.lit {
-    background: var(--cyan);
-    border-color: #9dfcff;
-    box-shadow: 0 0 20px #00f0ff70;
-    transform: scale(.95);
-}
-
-.cell.correct {
-    background: var(--green);
-    border-color: var(--green);
-    box-shadow: 0 0 14px #51ffab40;
-}
-
-.cell.wrong {
-    background: var(--pink);
-    box-shadow: 0 0 17px #ff005560;
-}
-
-.cell.missed {
-    border: 2px solid var(--cyan);
-    background: #00f0ff15;
-}
-
-.memory-status {
-    min-height: 43px;
-    display: grid;
-    place-items: center;
-    font-size: 15px;
-    font-weight: 800;
-}
-
-/* СНАЙПЕР */
-
-.sniper-arena {
-    padding: 35px 0 25px;
-}
-
-.shots {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 23px 0;
-}
-
-.shot {
-    width: 34px;
-    height: 8px;
-    border-radius: 4px;
-    background: #ffffff12;
-}
-
-.shot.hit {
-    background: var(--cyan);
-    box-shadow: 0 0 14px #00f0ff70;
-}
-
-.shot.miss {
-    background: var(--pink);
-    box-shadow: 0 0 14px #ff005560;
-}
-
-.shot.current {
-    outline: 1px solid #ffffff70;
-    outline-offset: 3px;
-}
-
-.sniper-track {
-    position: relative;
-    height: 78px;
-    border: 1px solid #ffffff15;
-    border-radius: 13px;
-    background:
-        repeating-linear-gradient(
-            90deg,
-            transparent 0 12px,
-            #ffffff08 12px 13px
-        ),
-        #080b12;
-    overflow: hidden;
-}
-
-.sniper-track::after {
-    position: absolute;
-    content: "";
-    top: 50%;
-    height: 1px;
-    width: 100%;
-    left: 0;
-    background: #ffffff19;
-    pointer-events: none;
-}
-
-.target {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border-left: 2px solid var(--gold);
-    border-right: 2px solid var(--gold);
-    background: #ffd70035;
-    box-shadow:
-        0 0 22px #ffd70025,
-        inset 0 0 15px #ffd70025;
-}
-
-.target::after {
-    position: absolute;
-    content: "";
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--gold);
-    opacity: .7;
-}
-
-.beam {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: #fff;
-    border-radius: 2px;
-    transform: translateX(-50%);
-    box-shadow:
-        0 0 8px var(--cyan),
-        0 0 18px var(--cyan),
-        0 0 35px var(--cyan);
-    z-index: 2;
-}
-
-.sniper-score {
-    font-size: 49px;
-    font-weight: 1000;
-    color: var(--cyan);
-    margin-top: 10px;
-}
-
-.sniper-feedback {
-    min-height: 36px;
-    font-size: 18px;
-    font-weight: 900;
-    font-style: italic;
-    margin-top: 22px;
-}
-
-/* РЕЗУЛЬТАТ */
-
-.result-box {
-    text-align: center;
-    padding: 25px 17px;
-    position: relative;
-    overflow: hidden;
-}
-
-.result-box.win {
-    border-color: #ffd70045;
-    background:
-        radial-gradient(ellipse at 50% 0%, #ffd70013, transparent 60%),
-        var(--glass);
-}
-
-.result-box.lose {
-    border-color: #ff005535;
-}
-
-.result-emblem {
-    width: 94px;
-    height: 94px;
-    margin: 7px auto 20px;
-    display: grid;
-    place-items: center;
-    border: 1px solid currentColor;
-    border-radius: 28px;
-    transform: rotate(45deg);
-    box-shadow: 0 0 45px #ffffff08;
-    background: #ffffff04;
-}
-
-.result-emblem span {
-    transform: rotate(-45deg);
-    font-size: 46px;
-    font-weight: 1000;
-}
-
-.result-title {
-    font-size: 37px;
-    font-weight: 1000;
-    font-style: italic;
-    letter-spacing: -1.4px;
-    margin-top: 25px;
-}
-
-.result-versus {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
-    align-items: center;
-    margin: 25px 0 15px;
-    padding: 19px 9px;
-    background: #0000001a;
-    border-radius: 16px;
-}
-
-.result-player {
-    min-width: 0;
-}
-
-.result-player small {
-    font-size: 12px;
-    color: var(--muted);
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.result-player b {
-    display: block;
-    font-size: clamp(23px, 7vw, 32px);
-    margin: 11px 0 7px;
-    font-weight: 1000;
-}
-
-.result-player em {
-    display: block;
-    font-style: normal;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.result-diff {
-    font-size: 13px;
-    color: #b3bed2;
-    line-height: 1.6;
-    margin-bottom: 20px;
-}
-
-.reward {
-    padding: 17px;
-    background: #ffffff04;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    margin-bottom: 19px;
-}
-
-.reward small {
-    font-weight: 800;
-    letter-spacing: 1.7px;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.reward strong {
-    display: block;
-    font-size: 32px;
-    font-weight: 1000;
-    margin: 6px 0;
-}
-
-.reward p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* ДОПОЛНИТЕЛЬНО */
-
-.toast {
-    position: fixed;
-    z-index: 200;
-    bottom: calc(24px + env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 90%;
-    width: max-content;
-    text-align: center;
-    background: #1b2230;
-    color: #fff;
-    border: 1px solid #00f0ff30;
-    border-radius: 15px;
-    padding: 15px 20px;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 8px 35px #0008;
-    pointer-events: none;
-}
-
-.shake {
-    animation: shake .32s ease;
-}
-
-@keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20% { transform: translateX(-5px); }
-    40% { transform: translateX(5px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(3px); }
-}
-
-.balance-pop {
-    animation: balancePop .45s ease;
-}
-
-@keyframes balancePop {
-    50% {
-        transform: scale(1.13);
-        box-shadow: 0 0 25px #ffd70050;
-    }
-}
-
-dialog {
-    color: var(--text);
-    width: min(90%, 390px);
-    border: 1px solid #ffffff18;
-    border-radius: 21px;
-    background: #121722;
-    padding: 24px;
-    text-align: center;
-}
-
-dialog::backdrop {
-    background: #03050bd9;
-    backdrop-filter: blur(6px);
-}
-
-dialog p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 13px 0 19px;
-}
-
-@media (max-width: 355px) {
-    #app {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .game-info b {
-        font-size: 12px;
-    }
-
-    .game-icon {
-        width: 45px;
-        height: 45px;
-    }
-
-    .game-card {
-        padding: 12px;
-        gap: 10px;
-    }
-
-    .game-panel {
-        padding: 19px 13px;
-    }
-
-    .option {
-        font-size: 12px;
-    }
-
-    .wallet {
-        padding: 9px;
-        font-size: 13px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .pulse,
-    .primary::after,
-    .screen,
-    .shake,
-    .timer-mask {
-        animation: none !important;
-    }
+:root{
+ --bg:#0D0B1E;
+ --gold:#FFD700;
+ --amber:#F5AF19;
+ --cream:#FFF0C6;
+ --coral:#FF4E50;
+ --ocean:#00F2FE;
+ --green:#6BFFBC;
+ --muted:#ADA6BF;
+ --line:rgba(255,216,132,.17);
+ --glass:rgba(22,17,42,.79);
+}
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+html{
+ background:var(--bg);
+ color-scheme:dark;
+}
+body{
+ margin:0;
+ min-height:100vh;
+ min-height:100dvh;
+ color:#fff;
+ font-family:Arial,"Segoe UI",sans-serif;
+ overflow-x:hidden;
+ overscroll-behavior:none;
+ user-select:none;
+ -webkit-user-select:none;
+ font-variant-numeric:tabular-nums;
+}
+button{
+ font:inherit;
+ color:inherit;
+ cursor:pointer;
+ border:0;
+ touch-action:manipulation;
+ transition:transform .15s,background .2s,
+ border-color .2s,box-shadow .2s,opacity .2s;
+}
+button:active:not(:disabled){
+ transform:scale(.96);
+}
+button:disabled{
+ opacity:.38;
+ cursor:default;
+}
+button:focus-visible{
+ outline:2px solid var(--gold);
+ outline-offset:3px;
+}
+h1,h2,h3,p{margin:0}
+.hidden{display:none!important}
+.gold{color:var(--gold)}
+.coral{color:var(--coral)}
+.ocean{color:var(--ocean)}
+.green{color:var(--green)}
+.muted{color:var(--muted)}
+#landscape,#fireworks{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+}
+#landscape{z-index:0}
+#fireworks{z-index:50}
+#app{
+ max-width:520px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+ padding:calc(15px + env(safe-area-inset-top))
+ 16px calc(35px + env(safe-area-inset-bottom));
+}
+.glass{
+ background:
+ linear-gradient(135deg,#ffffff08,transparent 60%),
+ var(--glass);
+ border:1px solid var(--line);
+ border-radius:23px;
+ backdrop-filter:blur(19px);
+ -webkit-backdrop-filter:blur(19px);
+ box-shadow:0 15px 45px #08041730,
+ inset 0 1px 0 #ffffff08;
+}
+.screen{
+ animation:appear .35s ease both;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.header{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:18px;
+}
+.avatar{
+ width:45px;
+ height:45px;
+ flex-shrink:0;
+ border-radius:50%;
+ border:1px solid #ffdc8190;
+ background:linear-gradient(140deg,#725131,#21182e);
+ color:var(--cream);
+ display:grid;
+ place-items:center;
+ font-family:Georgia,serif;
+ font-weight:bold;
+ font-size:18px;
+ overflow:hidden;
+ box-shadow:0 0 18px #f5af1915;
+}
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.identity{
+ min-width:0;
+ flex:1;
+}
+.identity b{
+ display:block;
+ font-size:14px;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ overflow:hidden;
+}
+.identity small{
+ display:block;
+ font-size:10px;
+ color:var(--cream);
+ margin-top:5px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.wallet{
+ background:#20182de0;
+ border:1px solid #ffd70036;
+ border-radius:14px;
+ padding:10px 12px;
+ font-size:16px;
+ letter-spacing:-.3px;
+ font-weight:900;
+ color:var(--gold);
+ white-space:nowrap;
+}
+.sound{
+ width:40px;
+ height:40px;
+ flex-shrink:0;
+ border-radius:13px;
+ background:#1f1831cf;
+ border:1px solid var(--line);
+ display:grid;
+ place-items:center;
+ color:var(--cream);
+}
+.hero{
+ min-height:224px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:25px 20px 20px;
+ border:1px solid #ffe5a528;
+ border-radius:26px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(180deg,#130a240e 30%,#160e286c),
+ linear-gradient(95deg,#170e2d75,transparent);
+ box-shadow:inset 0 1px #ffffff12;
+}
+.hero::before{
+ content:"";
+ position:absolute;
+ width:170%;
+ height:1px;
+ background:linear-gradient(90deg,
+ transparent,#fff3c0a0,transparent);
+ transform:rotate(-35deg);
+ top:50%;
+ left:-40%;
+ opacity:.19;
+ pointer-events:none;
+}
+.logo{
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(35px,10vw,49px);
+ font-weight:400;
+ letter-spacing:3px;
+ color:#FFF2CC;
+ text-shadow:0 3px 18px #18071680;
+}
+.kicker{
+ font-size:10px;
+ font-weight:700;
+ color:var(--cream);
+ letter-spacing:3px;
+ line-height:1.5;
+}
+.hero-sub{
+ font-size:12px;
+ margin-top:7px;
+ color:#fff1df;
+ letter-spacing:1.5px;
+}
+.hero-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ gap:8px;
+}
+.hero-bottom p{
+ font-size:11px;
+ line-height:1.6;
+ color:#ffefd8;
+}
+.badge{
+ font-size:9px;
+ padding:8px 10px;
+ border:1px solid #ffe0a350;
+ color:#ffedb3;
+ border-radius:50px;
+ background:#1e132b75;
+ white-space:nowrap;
+ letter-spacing:1px;
+}
+.statistics{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ padding:16px 0;
+ margin-top:12px;
+}
+.statistics div{
+ text-align:center;
+}
+.statistics div+div{
+ border-left:1px solid var(--line);
+}
+.statistics strong{
+ display:block;
+ font-size:23px;
+ font-weight:800;
+}
+.statistics small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:5px;
+ letter-spacing:1.2px;
+}
+.heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:24px 2px 12px;
+ gap:8px;
+}
+.heading h3{
+ font-size:14px;
+ letter-spacing:1px;
+}
+.heading span{
+ font-size:11px;
+ color:var(--cream);
+}
+.tabs{
+ display:flex;
+ gap:7px;
+ overflow:auto;
+ scrollbar-width:none;
+ padding:0 0 12px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+ color:var(--muted);
+ padding:10px 14px;
+ border-radius:50px;
+ background:#1a142ccc;
+ border:1px solid #ffffff10;
+ white-space:nowrap;
+ font-size:12px;
+}
+.tab.active{
+ color:var(--cream);
+ border-color:#ffd70070;
+ background:#56402775;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:11px;
+}
+.card{
+ position:relative;
+ overflow:hidden;
+ text-align:left;
+ min-height:158px;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ padding:15px;
+ border-radius:21px;
+ background:
+ radial-gradient(ellipse at 92% 10%,var(--tint),transparent 65%),
+ linear-gradient(135deg,#29203af0,#171328ee);
+ border:1px solid #ffdc8326;
+ box-shadow:inset 0 1px #ffffff0a;
+}
+.card:hover{
+ border-color:#ffdc8380;
+}
+.card .number{
+ position:absolute;
+ right:14px;
+ top:15px;
+ color:#ffffff48;
+ font-size:11px;
+ letter-spacing:1px;
+}
+.card-icon{
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ background:#ffffff08;
+ border:1px solid #ffffff15;
+ color:var(--accent);
+ margin-bottom:13px;
+}
+.card-icon svg{
+ width:30px;
+ height:30px;
+ filter:drop-shadow(0 0 7px var(--accent));
+}
+.card b{
+ font-size:14px;
+ line-height:1.25;
+ margin-bottom:6px;
+}
+.card small{
+ color:#bdb4ce;
+ font-size:11px;
+ line-height:1.4;
+}
+.card .arrow{
+ position:absolute;
+ bottom:12px;
+ right:13px;
+ color:var(--accent);
+ font-size:14px;
+}
+.card .category{
+ margin-top:auto;
+ padding-top:11px;
+ font-size:9px;
+ letter-spacing:.8px;
+ color:var(--accent);
+}
+.primary{
+ width:100%;
+ min-height:59px;
+ padding:16px;
+ position:relative;
+ overflow:hidden;
+ border-radius:17px;
+ font-size:15px;
+ font-weight:900;
+ letter-spacing:.7px;
+ color:#28180a;
+ background:linear-gradient(115deg,#ffe49b,#ffd04f,#f5af19);
+ box-shadow:0 7px 26px #f5af192c,
+ inset 0 1px #fff7d9;
+}
+.primary:not(:disabled)::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(110deg,transparent 30%,
+ #ffffff70 50%,transparent 70%);
+ transform:translateX(-130%);
+ animation:shine 4s infinite;
+ pointer-events:none;
+}
+@keyframes shine{
+ 0%,62%{transform:translateX(-130%)}
+ 90%,100%{transform:translateX(130%)}
+}
+.secondary{
+ width:100%;
+ min-height:50px;
+ margin-top:11px;
+ padding:13px;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid var(--line);
+ background:#211a34d9;
+ color:var(--cream);
+ border-radius:16px;
+}
+.danger{
+ background:linear-gradient(115deg,#ff8464,#ff4e50);
+ color:#fff;
+ box-shadow:0 5px 25px #ff4e5030;
+}
+.pulse{
+ animation:pulse 2.2s ease infinite;
+}
+@keyframes pulse{
+ 0%,100%{box-shadow:0 0 15px #ffd70020}
+ 50%{box-shadow:0 0 34px #ffd70050}
+}
+.footer{
+ text-align:center;
+ color:#b2a6bf;
+ font-size:10px;
+ line-height:1.8;
+ padding:20px 5px 0;
+}
+.back{
+ padding:12px 0;
+ background:none;
+ color:var(--cream);
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:10px;
+}
+.panel{
+ padding:22px 18px;
+ text-align:center;
+}
+.panel h2{
+ font-size:24px;
+ font-weight:800;
+ letter-spacing:-.6px;
+}
+.description{
+ font-size:13px;
+ line-height:1.6;
+ color:#c5bcd2;
+ margin-top:10px;
+}
+.big-icon{
+ width:84px;
+ height:84px;
+ display:grid;
+ place-items:center;
+ margin:4px auto 18px;
+ border-radius:25px;
+ background:#ffd7000e;
+ border:1px solid #ffd70035;
+ color:var(--gold);
+}
+.big-icon svg{
+ width:48px;
+ height:48px;
+ filter:drop-shadow(0 0 12px #ffd70060);
+}
+.switch{
+ display:grid;
+ gap:6px;
+ padding:5px;
+ border:1px solid #ffffff10;
+ background:#0c081c60;
+ border-radius:16px;
+}
+.three{grid-template-columns:repeat(3,1fr)}
+.four{grid-template-columns:repeat(4,1fr)}
+.option{
+ padding:13px 3px;
+ border-radius:11px;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid transparent;
+ background:transparent;
+ color:var(--muted);
+}
+.option.active{
+ color:var(--gold);
+ border-color:#ffd70050;
+ background:#ffd70012;
+}
+.payout{
+ padding:18px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ color:#c6bdd4;
+ font-size:13px;
+}
+.payout b{
+ color:var(--gold);
+ font-size:19px;
+}
+.radar{
+ width:218px;
+ height:218px;
+ position:relative;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ margin:38px auto;
+ border:1px solid #ffd70045;
+ background:
+ radial-gradient(circle,
+ #ffd70010 0 18%,transparent 19% 41%,
+ #ffd70024 42%,transparent 43% 68%,
+ #ffd70020 69%,transparent 70%);
+ overflow:hidden;
+}
+.radar::before{
+ position:absolute;
+ content:"";
+ inset:0;
+ background:conic-gradient(
+ transparent 0deg 265deg,
+ #ffd70008 280deg,#ffd70080 360deg);
+ animation:rotation 1.25s linear infinite;
+}
+@keyframes rotation{
+ to{transform:rotate(360deg)}
+}
+.radar span{
+ position:relative;
+ background:#281c33;
+ display:grid;
+ place-items:center;
+ width:79px;
+ height:79px;
+ border:1px solid var(--gold);
+ border-radius:50%;
+ font-size:28px;
+ font-family:Georgia,serif;
+ color:var(--gold);
+ box-shadow:0 0 35px #ffd70033;
+}
+.opponent{
+ font-size:25px;
+ color:var(--cream);
+ font-weight:800;
+}
+.bar{
+ height:6px;
+ border-radius:10px;
+ overflow:hidden;
+ background:#ffffff10;
+ margin:15px 0;
+}
+.bar>div{
+ width:100%;
+ height:100%;
+ background:var(--gold);
+ border-radius:10px;
+ transition:background .2s;
+}
+.versus{
+ display:grid;
+ grid-template-columns:1fr auto 1fr;
+ gap:10px;
+ align-items:center;
+ padding:15px;
+ margin-bottom:13px;
+}
+.versus>div{min-width:0}
+.versus b{
+ display:block;
+ font-size:14px;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+}
+.versus small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+ font-size:10px;
+}
+.versus>div:last-child{
+ text-align:right;
+}
+.vs{
+ font-family:Georgia,serif;
+ font-size:20px;
+ font-style:italic;
+ color:#ead8aa;
+}
+.game-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ font-size:12px;
+ color:#d5cce0;
+ margin:14px 3px;
+}
+.exit{
+ padding:10px;
+ color:#e3c8d8;
+ background:none;
+}
+#stage{
+ padding:20px 16px;
+ text-align:center;
+ overflow:hidden;
+}
+#stage h2{
+ font-size:21px;
+ letter-spacing:-.3px;
+}
+#stage .kicker{
+ margin-bottom:10px;
+ color:var(--gold);
+}
+.game-note{
+ min-height:45px;
+ font-size:13px;
+ line-height:1.5;
+ color:#d5cce0;
+ display:grid;
+ place-items:center;
+ margin:9px 0;
+}
+.score{
+ font-size:43px;
+ color:var(--gold);
+ font-weight:900;
+ line-height:1.2;
+ margin:13px 0 5px;
+}
+.row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:13px 0;
+ font-size:13px;
+ font-weight:700;
+}
+.action{
+ min-height:72px;
+ font-size:18px;
+}
+.board{
+ display:grid;
+ gap:6px;
+ margin:17px auto;
+ max-width:360px;
+}
+.tile{
+ width:100%;
+ aspect-ratio:1;
+ padding:0;
+ display:grid;
+ place-items:center;
+ color:var(--gold);
+ border-radius:11px;
+ border:1px solid #ffffff12;
+ background:#332746;
+ font-size:clamp(18px,6vw,28px);
+}
+.tile:disabled{opacity:1}
+.tile.lit{
+ background:#ffda5a;
+ box-shadow:0 0 18px #ffd70065;
+ color:#422a08;
+}
+.tile.good{
+ background:#1e7458;
+ color:white;
+ border-color:var(--green);
+}
+.tile.bad{
+ background:#a32f4d;
+ color:white;
+ border-color:var(--coral);
+}
+.tile.missed{
+ border:2px solid var(--gold);
+}
+.timer-circle{
+ width:min(240px,66vw);
+ aspect-ratio:1;
+ border-radius:50%;
+ margin:26px auto;
+ display:grid;
+ place-items:center;
+ position:relative;
+ background:
+ radial-gradient(circle,#1b122a 64%,transparent 65%),
+ repeating-conic-gradient(#ffd70090 0 1deg,
+ transparent 1deg 6deg);
+ box-shadow:0 0 45px #ffd70015;
+}
+.timer-circle strong{
+ font-size:54px;
+ letter-spacing:-2px;
+ color:var(--gold);
+ text-shadow:0 0 23px #ffd70050;
+ transition:opacity .25s,filter .3s;
+}
+.timer-circle.blind strong{
+ opacity:.12;
+ filter:blur(18px);
+}
+.timer-circle.blind::after{
+ position:absolute;
+ content:"•••";
+ font-size:40px;
+ letter-spacing:8px;
+ color:var(--cream);
+ text-shadow:0 0 25px #ffd700;
+}
+.track{
+ position:relative;
+ height:80px;
+ margin:35px 0;
+ border-radius:15px;
+ border:1px solid #ffffff22;
+ background:
+ repeating-linear-gradient(90deg,
+ transparent 0 14px,#ffffff09 14px 15px),
+ #0d091b;
+ overflow:hidden;
+}
+.target{
+ position:absolute;
+ top:0;
+ bottom:0;
+ background:#ffd7003d;
+ border-left:2px solid var(--gold);
+ border-right:2px solid var(--gold);
+ box-shadow:0 0 20px #ffd70035;
+}
+.beam{
+ position:absolute;
+ width:4px;
+ top:0;
+ bottom:0;
+ left:0;
+ transform:translateX(-50%);
+ background:white;
+ box-shadow:0 0 8px var(--ocean),
+ 0 0 20px var(--ocean);
+}
+.playfield{
+ position:relative;
+ width:100%;
+ height:290px;
+ margin:16px auto;
+ overflow:hidden;
+ border-radius:18px;
+ border:1px solid #ffe8ac20;
+ background:#100b20a0;
+ touch-action:none;
+}
+.playfield canvas{
+ width:100%;
+ height:100%;
+ display:block;
+ touch-action:none;
+}
+.choices{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:15px 0;
+}
+.choice{
+ min-height:91px;
+ border-radius:17px;
+ border:1px solid var(--line);
+ background:#ffffff08;
+ color:var(--cream);
+ font-size:23px;
+ font-weight:800;
+ display:grid;
+ place-items:center;
+ padding:10px;
+}
+.choice canvas{
+ width:90px;
+ height:90px;
+ max-width:100%;
+}
+.symbol-preview{
+ width:198px;
+ height:198px;
+ margin:22px auto;
+ display:block;
+}
+.circle-target{
+ border:2px solid var(--gold);
+ position:absolute;
+ border-radius:50%;
+ background:#ffd70006;
+ box-shadow:0 0 22px #ffd70018,
+ inset 0 0 20px #ffd7000c;
+}
+.dot{
+ width:10px;
+ height:10px;
+ background:var(--ocean);
+ border-radius:50%;
+ position:absolute;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 15px currentColor;
+}
+.crystal{
+ width:110px;
+ height:110px;
+ margin:55px auto;
+ transform:rotate(45deg);
+ background:linear-gradient(135deg,#6c5135,#37203e);
+ border:2px solid #f5af1970;
+ border-radius:20px;
+ display:grid;
+ place-items:center;
+ transition:background .08s,box-shadow .08s;
+}
+.crystal.active{
+ background:linear-gradient(135deg,#fff,#ffd700,#f5af19);
+ box-shadow:0 0 55px #ffd700a0;
+}
+.crystal span{
+ transform:rotate(-45deg);
+ font-size:34px;
+ color:var(--cream);
+}
+.falling{
+ position:absolute;
+ width:64px;
+ height:49px;
+ left:50%;
+ top:0;
+ transform:translateX(-50%);
+ display:grid;
+ place-items:center;
+ font-size:29px;
+ border-radius:9px;
+ background:linear-gradient(145deg,#fff3a8,#e89d12);
+ color:#82551b;
+ box-shadow:0 0 20px #ffd70030;
+ font-weight:900;
+}
+.falling.red{
+ background:linear-gradient(145deg,#ff9a8b,#ce2146);
+ color:#ffe2df;
+ box-shadow:0 0 20px #ff4e5030;
+}
+.flash{
+ width:100%;
+ height:290px;
+ line-height:1.5;
+ padding:15px;
+ border-radius:20px;
+ background:#090714;
+ color:#bdb0d6;
+ border:1px solid #ffffff10;
+ font-size:21px;
+ font-weight:900;
+ margin:20px 0;
+ transition:none;
+}
+.flash.go{
+ background:#ffdf66;
+ color:#34200c;
+ box-shadow:0 0 45px #ffd70095;
+}
+.flash:active:not(:disabled){transform:none}
+.code{
+ margin:21px 0;
+ padding:18px 4px;
+ border:1px solid #00f2fe30;
+ background:#00f2fe07;
+ border-radius:17px;
+ color:var(--ocean);
+ text-shadow:0 0 18px #00f2fe60;
+ font-size:clamp(28px,8.5vw,40px);
+ letter-spacing:5px;
+ font-family:monospace;
+ font-weight:bold;
+}
+.keypad{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+.key{
+ min-height:55px;
+ border-radius:13px;
+ border:1px solid #00f2fe25;
+ background:#00f2fe08;
+ color:#c3fbff;
+ font-size:22px;
+ font-weight:700;
+}
+.result-crown{
+ color:var(--gold);
+ font-size:68px;
+ line-height:1.2;
+ text-shadow:0 0 35px #ffd70050;
+ margin:8px 0 15px;
+}
+.result-title{
+ font-family:Georgia,serif;
+ font-size:34px!important;
+ font-weight:400!important;
+}
+.compare{
+ display:grid;
+ grid-template-columns:1fr auto 1fr;
+ align-items:center;
+ gap:8px;
+ background:#0b071b60;
+ border-radius:18px;
+ padding:22px 9px;
+ margin:23px 0 16px;
+}
+.compare>div{min-width:0}
+.compare small{
+ display:block;
+ font-size:12px;
+ color:var(--muted);
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.compare strong{
+ display:block;
+ font-size:clamp(21px,6.7vw,30px);
+ margin:10px 0;
+ font-weight:900;
+}
+.compare em{
+ font-size:10px;
+ font-style:normal;
+ color:var(--muted);
+}
+.reward{
+ margin:18px 0;
+ padding:19px;
+ border-radius:17px;
+ background:#ffd70008;
+ border:1px solid #ffd70025;
+}
+.reward strong{
+ display:block;
+ font-size:34px;
+ margin:8px 0;
+ color:var(--gold);
+}
+.reward small{
+ font-size:11px;
+ color:var(--muted);
+}
+#toast{
+ position:fixed;
+ z-index:100;
+ left:50%;
+ bottom:calc(22px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);
+ width:max-content;
+ max-width:90%;
+ padding:14px 20px;
+ border-radius:15px;
+ border:1px solid var(--line);
+ background:#241b33;
+ color:var(--cream);
+ font-size:13px;
+ text-align:center;
+ pointer-events:none;
+}
+.shake{animation:shake .3s}
+@keyframes shake{
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-5px)}
+ 50%{transform:translateX(5px)}
+ 75%{transform:translateX(-3px)}
+}
+.pop{animation:pop .5s}
+@keyframes pop{
+ 50%{transform:scale(1.12);box-shadow:0 0 26px #ffd70070}
+}
+dialog{
+ color:white;
+ padding:24px;
+ width:min(90%,390px);
+ border-radius:23px;
+ border:1px solid var(--line);
+ background:#241933;
+ text-align:center;
+}
+dialog::backdrop{
+ background:#0a0516d9;
+ backdrop-filter:blur(6px);
+}
+dialog p{
+ margin:14px 0 20px;
+ font-size:14px;
+ line-height:1.6;
+ color:var(--muted);
+}
+@media(max-width:360px){
+ #app{padding-left:11px;padding-right:11px}
+ .header{gap:7px}
+ .wallet{font-size:14px;padding:10px 8px}
+ .card{padding:12px}
+ .card b{font-size:13px}
+ .option{font-size:11px}
+ .panel{padding:18px 13px}
+ .hero{min-height:200px}
+ .avatar{width:39px;height:39px}
+ .sound{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .screen,.shake,.pulse,.primary::after,.pop{
+ animation:none!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
+<canvas id="landscape"></canvas>
+<canvas id="fireworks"></canvas>
 
 <div id="app">
 
-    <!-- ПРОФИЛЬ -->
-
-    <header class="header">
-
-        <div class="profile">
-            <div class="avatar" id="avatar">R1</div>
-
-            <div class="profile-info">
-                <div class="profile-name" id="profileName">
-                    Racer #01
-                </div>
-
-                <div class="profile-rank">
-                    <span class="online"></span>
-                    <span id="profileRank">ROOKIE</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="wallet" id="wallet">
-            <span class="coin">C</span>
-            <span id="balance">1 000</span>
-        </div>
-
-        <button class="sound" id="soundButton"
-                aria-label="Переключить звук">
-
-            <svg width="21" height="21" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round"
-                 stroke-linejoin="round">
-
-                <path d="M11 5L6 9H3V15H6L11 19Z"/>
-
-                <g id="soundWaves">
-                    <path d="M15 9Q18 12 15 15"/>
-                    <path d="M18 5Q24 12 18 19"/>
-                </g>
-
-                <g id="soundCross" class="hidden">
-                    <path d="M16 9L22 15M22 9L16 15"/>
-                </g>
-
-            </svg>
-        </button>
-
-    </header>
-
-    <!-- ГЛАВНОЕ МЕНЮ -->
-
-    <main id="menu" class="screen">
-
-        <section class="hero">
-
-            <div class="hero-content">
-                <div class="eyebrow">REACTION • INTELLIGENCE</div>
-
-                <h1 class="logo">
-                    APEX <span>//</span> DUEL
-                </h1>
-
-                <div class="hero-sub">NEON ARENA</div>
-            </div>
-
-            <!-- Оригинальная графика спорткара -->
-
-            <svg class="car-art" viewBox="0 0 360 155"
-                 xmlns="http://www.w3.org/2000/svg">
-
-                <defs>
-                    <linearGradient id="bodyPaint" x1="0" y1="0"
-                                    x2="0" y2="1">
-                        <stop offset="0" stop-color="#435269"/>
-                        <stop offset=".5" stop-color="#1b2534"/>
-                        <stop offset="1" stop-color="#080c14"/>
-                    </linearGradient>
-
-                    <linearGradient id="windowPaint" x1="0" y1="0"
-                                    x2="1" y2="1">
-                        <stop stop-color="#263a50"/>
-                        <stop offset="1" stop-color="#090d15"/>
-                    </linearGradient>
-
-                    <filter id="glow">
-                        <feGaussianBlur stdDeviation="3"/>
-                    </filter>
-                </defs>
-
-                <g stroke="#00f0ff" opacity=".13">
-                    <path d="M0 150L220 65L360 150" fill="none"/>
-                    <path d="M70 155L220 65L300 155" fill="none"/>
-                    <path d="M0 140H360M0 125H360M0 110H360"/>
-                </g>
-
-                <ellipse cx="200" cy="134" rx="140" ry="12"
-                         fill="#00f0ff" opacity=".12"
-                         filter="url(#glow)"/>
-
-                <path d="M51 111Q56 91 83 79L115 69
-                         L150 42Q165 33 193 33H225
-                         Q248 34 265 49L287 70L318 80
-                         Q337 88 340 108L332 126
-                         L290 132H90L57 124Z"
-                      fill="url(#bodyPaint)"
-                      stroke="#53677d" stroke-width="1.3"/>
-
-                <path d="M128 69L158 45Q167 40 190 40H222
-                         Q242 40 254 52L273 70Z"
-                      fill="url(#windowPaint)"
-                      stroke="#7893a8" stroke-width="1"/>
-
-                <path d="M192 40L189 70"
-                      stroke="#40556a" stroke-width="4"/>
-
-                <path d="M83 79Q175 67 287 70"
-                      stroke="#7aa7b9" opacity=".5"
-                      fill="none"/>
-
-                <path d="M75 92Q183 82 324 92
-                         L315 112Q195 128 80 111Z"
-                      fill="#080d15"/>
-
-                <path d="M86 87L145 91L157 101L95 97Z
-                         M315 87L256 91L244 101L306 97Z"
-                      fill="#ff0055" filter="url(#glow)"/>
-
-                <path d="M86 87L145 91L157 101L95 97Z
-                         M315 87L256 91L244 101L306 97Z"
-                      fill="#ff0055"/>
-
-                <path d="M94 89L143 93M307 89L258 93"
-                      stroke="#ffb4cc" stroke-width="2"/>
-
-                <path d="M154 95H247"
-                      stroke="#ff0055" stroke-width="2"
-                      opacity=".8"/>
-
-                <rect x="171" y="101" width="57" height="15"
-                      rx="3" fill="#172432" stroke="#31465b"/>
-
-                <text x="199" y="111" font-size="8"
-                      font-weight="900" text-anchor="middle"
-                      fill="#00f0ff" font-family="Arial">
-                    A / X
-                </text>
-
-                <path d="M72 119L110 130H288L326 118"
-                      fill="none" stroke="#00f0ff"
-                      stroke-width="2" opacity=".8"/>
-
-                <path d="M120 133L133 118H265L280 133Z"
-                      fill="#070a10" stroke="#263345"/>
-
-                <path d="M151 119V132M174 119V132
-                         M200 119V132M225 119V132M249 119V132"
-                      stroke="#304055" stroke-width="3"/>
-
-                <path d="M65 129H330"
-                      stroke="#00f0ff" stroke-width="2"
-                      filter="url(#glow)"/>
-
-            </svg>
-
-            <div class="hero-badge">01 / NIGHT SERIES</div>
-
-        </section>
-
-        <section class="stats glass">
-
-            <div class="stat">
-                <strong id="statGames">0</strong>
-                <small>МАТЧИ</small>
-            </div>
-
-            <div class="stat">
-                <strong class="cyan" id="statWinrate">0%</strong>
-                <small>ПОБЕДЫ</small>
-            </div>
-
-            <div class="stat">
-                <strong class="gold" id="statStreak">0</strong>
-                <small>СЕРИЯ</small>
-            </div>
-
-        </section>
-
-        <div class="section-title">
-            <h3>ВЫБЕРИ ДИСЦИПЛИНУ</h3>
-            <span>01 — 03</span>
-        </div>
-
-        <div id="games">
-
-            <button class="game-card selected"
-                    data-game="timer"
-                    style="--accent:#00F0FF">
-
-                <div class="game-icon">
-                    <svg viewBox="0 0 32 32" fill="none"
-                         stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round">
-                        <circle cx="16" cy="18" r="11"/>
-                        <path d="M16 18L21 12M13 3H19M16 3V7
-                                 M24 9L27 6"/>
-                        <circle cx="16" cy="18" r="1"/>
-                    </svg>
-                </div>
-
-                <div class="game-info">
-                    <b>СЛЕПОЙ СЕКУНДОМЕР</b>
-                    <small>Останови время ровно на 5.00 сек.</small>
-                </div>
-
-                <div class="arrow">›</div>
-            </button>
-
-            <button class="game-card"
-                    data-game="memory"
-                    style="--accent:#B07AFF">
-
-                <div class="game-icon">
-                    <svg viewBox="0 0 32 32"
-                         stroke="currentColor"
-                         stroke-width="1.7" fill="none">
-
-                        <rect x="3" y="3" width="11" height="11" rx="2"/>
-                        <rect x="18" y="3" width="11" height="11" rx="2"
-                              fill="currentColor" opacity=".8"/>
-                        <rect x="3" y="18" width="11" height="11" rx="2"
-                              fill="currentColor" opacity=".8"/>
-                        <rect x="18" y="18" width="11" height="11" rx="2"/>
-
-                    </svg>
-                </div>
-
-                <div class="game-info">
-                    <b>МАТРИЦА ПАМЯТИ</b>
-                    <small>Запомни комбинацию. Повтори быстрее.</small>
-                </div>
-
-                <div class="arrow">›</div>
-            </button>
-
-            <button class="game-card"
-                    data-game="sniper"
-                    style="--accent:#FF0055">
-
-                <div class="game-icon">
-                    <svg viewBox="0 0 32 32" fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round">
-
-                        <circle cx="16" cy="16" r="11"/>
-                        <circle cx="16" cy="16" r="4"/>
-                        <path d="M16 1V9M16 23V31M1 16H9M23 16H31"/>
-
-                    </svg>
-                </div>
-
-                <div class="game-info">
-                    <b>КИБЕР-СНАЙПЕР</b>
-                    <small>Поймай луч в золотой зоне. 5 выстрелов.</small>
-                </div>
-
-                <div class="arrow">›</div>
-            </button>
-
-        </div>
-
-        <div class="section-title">
-            <h3>СЛОЖНОСТЬ</h3>
-            <span id="difficultyHint">Разминка</span>
-        </div>
-
-        <div class="switcher three" id="difficulty">
-            <button class="option selected" data-diff="0">
-                Новичок
-            </button>
-
-            <button class="option" data-diff="1">
-                Профи
-            </button>
-
-            <button class="option" data-diff="2">
-                Киборг
-            </button>
-        </div>
-
-        <div class="section-title">
-            <h3>СТАВКА</h3>
-            <span>Игровые кредиты</span>
-        </div>
-
-        <div class="switcher four" id="bets">
-            <button class="option" data-bet="50">50</button>
-            <button class="option selected" data-bet="100">100</button>
-            <button class="option" data-bet="250">250</button>
-            <button class="option" data-bet="500">500</button>
-        </div>
-
-        <div class="payout">
-            <span>Выплата за победу ×1.8</span>
-            <b id="possibleWin">180 CR</b>
-        </div>
-
-        <button class="primary pulse" id="playButton">
-            НАЙТИ СОПЕРНИКА →
-        </button>
-
-        <button class="secondary hidden" id="refillButton">
-            Получить 1 000 бесплатных кредитов
-        </button>
-
-        <div class="footer">
-            APEX DUEL • SIMULATED PVP<br>
-            Соперники — боты. Кредиты не имеют денежной ценности.
-            <div id="storageWarning" class="hidden">
-                Сохранение недоступно в этом браузере.
-            </div>
-        </div>
-
-    </main>
-
-    <!-- ПОИСК -->
-
-    <section id="search" class="screen search-screen hidden">
-
-        <div class="eyebrow" id="searchMode">MATCHMAKING</div>
-
-        <h2 style="margin-top:13px" id="searchTitle">
-            ПОИСК СОПЕРНИКА
-        </h2>
-
-        <p id="searchDescription">Подбираем достойного бота...</p>
-
-        <div class="radar">
-            <div class="radar-inner">VS</div>
-        </div>
-
-        <div class="search-player" id="searchPlayer">
-            SCANNING...
-        </div>
-
-        <p id="searchRating">Анализ рейтинга</p>
-
-        <div class="progress" style="margin-top:33px">
-            <div id="searchProgress"></div>
-        </div>
-
-    </section>
-
-    <!-- ИГРОВОЙ ЭКРАН -->
-
-    <section id="game" class="screen hidden">
-
-        <div class="match-header glass">
-
-            <div class="match-player">
-                <b class="cyan" id="matchName">Racer #01</b>
-                <small>ТЫ • <span id="playerRating">1000</span></small>
-            </div>
-
-            <div class="vs">VS</div>
-
-            <div class="match-player">
-                <b class="pink" id="botName">BOT</b>
-                <small>БОТ • <span id="botRating">1000</span></small>
-            </div>
-
-        </div>
-
-        <div id="gameArea" class="game-panel glass"></div>
-
-        <div class="match-footer">
-            <span id="matchBet">Ставка: 100 CR</span>
-            <button class="exit" id="exitButton">
-                Сдаться ×
-            </button>
-        </div>
-
-    </section>
-
-    <!-- РЕЗУЛЬТАТ -->
-
-    <section id="result" class="screen hidden">
-
-        <div class="result-box glass" id="resultBox">
-
-            <div class="result-emblem" id="resultEmblem">
-                <span id="resultSymbol">★</span>
-            </div>
-
-            <h2 class="result-title" id="resultTitle">
-                ПОБЕДА!
-            </h2>
-
-            <p class="subtitle" id="resultSubtitle"></p>
-
-            <div class="result-versus">
-
-                <div class="result-player">
-                    <small id="resultPlayerName">Ты</small>
-                    <b class="cyan" id="playerScore">0</b>
-                    <em id="playerDetail">ОЧКИ</em>
-                </div>
-
-                <div class="vs">VS</div>
-
-                <div class="result-player">
-                    <small id="resultBotName">BOT</small>
-                    <b class="pink" id="botScore">0</b>
-                    <em id="botDetail">ОЧКИ</em>
-                </div>
-
-            </div>
-
-            <div class="result-diff" id="resultDifference"></div>
-
-            <div class="reward">
-                <small id="rewardLabel">ВЫИГРЫШ</small>
-                <strong class="gold" id="rewardValue">+180 CR</strong>
-                <p id="rewardInfo"></p>
-            </div>
-
-            <button class="primary" id="rematchButton">
-                РЕВАНШ
-            </button>
-
-            <button class="secondary" id="menuButton">
-                В ГЛАВНОЕ МЕНЮ
-            </button>
-
-        </div>
-
-    </section>
+<header class="header">
+ <div class="avatar" id="avatar">V</div>
+ <div class="identity">
+  <b id="username">VIP Guest</b>
+  <small>Beverly Hills Club</small>
+ </div>
+ <div class="wallet" id="wallet">$10,000</div>
+ <button class="sound" id="sound" aria-label="Звук">
+  <svg width="22" height="22" viewBox="0 0 24 24"
+   fill="none" stroke="currentColor" stroke-width="1.8"
+   stroke-linecap="round" stroke-linejoin="round">
+   <path d="M11 4L6 9H3V15H6L11 20Z"/>
+   <g id="waves">
+    <path d="M15 9Q18 12 15 15M18 5Q24 12 18 19"/>
+   </g>
+   <g id="cross" class="hidden">
+    <path d="M16 9L22 15M22 9L16 15"/>
+   </g>
+  </svg>
+ </button>
+</header>
+
+<main id="lobby" class="screen">
+
+ <section class="hero">
+  <div>
+   <div class="kicker">PRIVATE MEMBERS CLUB</div>
+   <h1 class="logo">AURELIA</h1>
+   <div class="hero-sub">BEVERLY HILLS • LOS ANGELES</div>
+  </div>
+
+  <div class="hero-bottom">
+   <p>15 дисциплин.<br>Один закрытый клуб.</p>
+   <div class="badge">◆ VIP MEMBER</div>
+  </div>
+ </section>
+
+ <section class="statistics glass">
+  <div>
+   <strong id="statGames">0</strong>
+   <small>МАТЧИ</small>
+  </div>
+  <div>
+   <strong class="gold" id="statWins">0%</strong>
+   <small>ПОБЕДЫ</small>
+  </div>
+  <div>
+   <strong class="ocean" id="statStreak">0</strong>
+   <small>СЕРИЯ</small>
+  </div>
+ </section>
+
+ <button class="secondary" id="refill">
+  ＋ Пополнить $5,000
+ </button>
+
+ <div class="heading">
+  <h3>ИГРОВОЙ КЛУБ</h3>
+  <span id="gameCount">15 дисциплин</span>
+ </div>
+
+ <div class="tabs" id="tabs"></div>
+ <div class="cards" id="cards"></div>
+
+ <div class="footer">
+  AURELIA • BEVERLY HILLS CLUB<br>
+  Игровые доллары без денежной ценности.<br>
+  Соперники — компьютерные боты.
+  <div class="hidden" id="storageWarning">
+   Браузер не разрешает сохранение прогресса.
+  </div>
+ </div>
+
+</main>
+
+<section id="settings" class="screen hidden">
+
+ <button class="back" id="backLobby">← В лобби</button>
+
+ <div class="panel glass">
+  <div class="big-icon" id="selectedIcon"></div>
+  <h2 id="selectedTitle"></h2>
+  <p class="description" id="selectedRules"></p>
+
+  <div class="heading">
+   <h3>ЛИГА</h3>
+   <span id="leagueHint"></span>
+  </div>
+  <div class="switch three" id="leagues"></div>
+
+  <div class="heading">
+   <h3>СТАВКА</h3>
+   <span>Игровой баланс</span>
+  </div>
+  <div class="switch four" id="bets"></div>
+
+  <div class="payout">
+   <span>Выплата ×1.85</span>
+   <b id="potential"></b>
+  </div>
+
+  <button class="primary pulse" id="play">
+   НАЙТИ СОПЕРНИКА
+  </button>
+
+  <button class="secondary" id="settingsRefill">
+   ＋ Пополнить $5,000
+  </button>
+ </div>
+
+ <p class="footer">
+  Ставка списывается при запуске матча.<br>
+  При ничьей ставка возвращается.
+ </p>
+
+</section>
+
+<section id="search" class="screen hidden">
+ <div class="panel glass">
+  <div class="kicker" id="searchLeague"></div>
+  <h2 style="margin-top:13px" id="searchTitle">
+   Поиск соперника
+  </h2>
+  <div class="radar"><span>VS</span></div>
+  <div class="opponent" id="searchName">AURELIA</div>
+  <p class="description" id="searchInfo">Подбираем соперника</p>
+  <div class="bar"><div id="searchBar"></div></div>
+ </div>
+</section>
+
+<section id="game" class="screen hidden">
+
+ <div class="versus glass">
+  <div>
+   <b class="gold" id="matchPlayer"></b>
+   <small>ИГРОК</small>
+  </div>
+  <div class="vs">VS</div>
+  <div>
+   <b class="ocean" id="matchBot"></b>
+   <small id="matchRating"></small>
+  </div>
+ </div>
+
+ <div class="glass" id="stage"></div>
+
+ <div class="game-footer">
+  <span id="matchInfo"></span>
+  <button class="exit" id="exit">Сдаться ×</button>
+ </div>
+
+</section>
+
+<section id="result" class="screen hidden">
+ <div class="panel glass">
+
+  <div class="result-crown" id="resultIcon">♛</div>
+  <h2 class="result-title" id="resultTitle"></h2>
+  <p class="description" id="resultGame"></p>
+
+  <div class="compare">
+   <div>
+    <small id="finalPlayer"></small>
+    <strong class="gold" id="finalScore"></strong>
+    <em id="finalDetail"></em>
+   </div>
+   <div class="vs">VS</div>
+   <div>
+    <small id="finalBot"></small>
+    <strong class="ocean" id="finalBotScore"></strong>
+    <em id="finalBotDetail"></em>
+   </div>
+  </div>
+
+  <p class="description" id="resultDescription"></p>
+
+  <div class="reward">
+   <small id="rewardLabel"></small>
+   <strong id="rewardAmount"></strong>
+   <small id="rewardNote"></small>
+  </div>
+
+  <button class="primary" id="rematch">РЕВАНШ</button>
+  <button class="secondary" id="resultLobby">В ЛОББИ</button>
+
+ </div>
+</section>
 
 </div>
 
-<div class="toast hidden" id="toast"></div>
+<div id="toast" class="hidden"></div>
 
 <dialog id="exitDialog">
-    <h3>Завершить матч?</h3>
-    <p>
-        Если ты сдашься, соперник получит победу,
-        а ставка будет потеряна. Игровое время продолжает идти.
-    </p>
-
-    <button class="primary danger" id="confirmExit">
-        СДАТЬСЯ
-    </button>
-
-    <button class="secondary" id="cancelExit">
-        ПРОДОЛЖИТЬ ИГРУ
-    </button>
+ <h3>Покинуть матч?</h3>
+ <p>
+  Ставка будет потеряна. Игровое время продолжает идти.
+ </p>
+ <button class="primary danger" id="confirmExit">
+  СДАТЬСЯ
+ </button>
+ <button class="secondary" id="cancelExit">
+  ПРОДОЛЖИТЬ ИГРУ
+ </button>
 </dialog>
 
 <script>
 "use strict";
 
-/* ==========================================
-   ОСНОВНЫЕ НАСТРОЙКИ
-========================================== */
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.random()*(b-a);
+const int=(a,b)=>Math.floor(rand(a,b+1));
+const pick=a=>a[int(0,a.length-1)];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const money=x=>"$"+Math.round(x).toLocaleString("en-US");
+const now=()=>performance.now();
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const $ = id => document.getElementById(id);
+function shuffle(a){
+ a=[...a];
+ for(let i=a.length-1;i>0;i--){
+  const j=int(0,i);
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
 
-const STORAGE_KEY = "apex_duel_v1";
-
-const GAME_NAMES = {
-    timer: "Слепой секундомер",
-    Память: "Матрица памяти",
-    sniper: "Кибер-снайпер"
-};
-
-const DIFFICULTIES = [
-    "Новичок",
-    "Профи",
-    "Киборг"
+const games=[
+ {
+  name:"Слепой таймер",cat:"Реакция",
+  short:"Почувствуй ровно 5 секунд",
+  rules:"Запусти секундомер и останови его на 5.00 сек. После двух секунд цифры исчезнут. Побеждает минимальное отклонение.",
+  icon:'<circle cx="16" cy="18" r="11"/><path d="M16 18L21 12M13 3H19M16 3V7M24 9L27 6"/>'
+ },
+ {
+  name:"Матрица памяти",cat:"Интеллект",
+  short:"Запомни золотые ячейки",
+  rules:"За 1.5 секунды запомни золотые ячейки. Повтори комбинацию в любом порядке. Три раунда, бонус за скорость.",
+  icon:'<rect x="3" y="3" width="11" height="11" rx="2"/><rect x="18" y="3" width="11" height="11" rx="2" fill="currentColor"/><rect x="3" y="18" width="11" height="11" rx="2" fill="currentColor"/><rect x="18" y="18" width="11" height="11" rx="2"/>'
+ },
+ {
+  name:"Снайпер",cat:"Реакция",
+  short:"Поймай золотую зону",
+  rules:"Останови движущийся луч внутри золотой зоны. Чем ближе к центру, тем больше очков. Пять попыток.",
+  icon:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/><path d="M16 1V9M16 23V31M1 16H9M23 16H31"/>'
+ },
+ {
+  name:"Исчезающий силуэт",cat:"Интеллект",
+  short:"Узнай тающий узор",
+  rules:"Запомни символ, который за три секунды растворяется в пикселях. Выбери оригинал из четырёх вариантов. Три раунда.",
+  icon:'<path d="M16 3L29 16L16 29L3 16Z"/><path d="M16 9L23 16L16 23L9 16Z"/><circle cx="16" cy="16" r="2"/>'
+ },
+ {
+  name:"Золотой оттенок",cat:"Внимание",
+  short:"Найди другой цвет",
+  rules:"На поле 25 золотых плиток. Одна отличается оттенком. Найди максимум за 15 секунд. Ошибка отнимает одно очко.",
+  icon:'<path d="M16 3C13 9 6 15 6 21A10 10 0 0026 21C26 15 19 9 16 3Z"/><path d="M11 20Q11 25 16 25"/>'
+ },
+ {
+  name:"Быстрый счёт",cat:"Интеллект",
+  short:"Выбирай большее число",
+  rules:"Решай два примера и нажимай на тот, результат которого больше. За правильный ответ +1 очко, за ошибку −1. Время 15 секунд.",
+  icon:'<rect x="5" y="3" width="22" height="26" rx="4"/><path d="M9 9H23M10 16H16M13 13V19M19 16H23M10 24H23"/>'
+ },
+ {
+  name:"Центр круга",cat:"Точность",
+  short:"Попади точно в центр",
+  rules:"Нажми в геометрический центр круга. Размер и расположение меняются. Итог — средняя точность трёх попыток.",
+  icon:'<circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="2" fill="currentColor"/><path d="M16 3V8M16 24V29M3 16H8M24 16H29"/>'
+ },
+ {
+  name:"Сейф миллионера",cat:"Интуиция",
+  short:"13 сокровищ и 3 ловушки",
+  rules:"В сейфе 16 ячеек и 3 ловушки. Открывай безопасные ячейки и фиксируй очки в любой момент. Ловушка обнуляет счёт. Сравниваем результат с ботом.",
+  icon:'<rect x="3" y="4" width="26" height="24" rx="4"/><circle cx="16" cy="16" r="7"/><path d="M16 9V23M9 16H23M6 9V13M6 19V23"/>'
+ },
+ {
+  name:"Поймай ритм",cat:"Точность",
+  short:"Повтори пульс кристалла",
+  rules:"Кристалл вспыхнет пять раз с разными интервалами. Запомни ритм и повтори пять нажатий. Оценивается расстояние во времени между ними.",
+  icon:'<path d="M3 12L9 5H23L29 12L16 28Z M3 12H29M9 5L16 28L23 5"/>'
+ },
+ {
+  name:"Сортировка потоков",cat:"Реакция",
+  short:"Золото влево, камни вправо",
+  rules:"Отправляй золотые слитки влево, красные камни вправо. Используй свайпы или кнопки. За правильную сортировку +1, за ошибку или пропуск −1. Время 15 секунд.",
+  icon:'<path d="M14 8L6 16L14 24M6 16H26M20 5L27 12L20 19"/>'
+ },
+ {
+  name:"Реакция вспышки",cat:"Реакция",
+  short:"Испытай свои рефлексы",
+  rules:"После старта жди золотую вспышку от 1 до 4 секунд. Нажми как можно быстрее. Фальстарт означает поражение.",
+  icon:'<path d="M19 2L5 19H14L11 30L27 12H18Z" fill="currentColor"/>'
+ },
+ {
+  name:"Башня баланса",cat:"Точность",
+  short:"Построй башню из золота",
+  rules:"Сбрасывай раскачивающиеся блоки на платформу. Выступающие части отрезаются. За 10 попыток построй самую высокую башню.",
+  icon:'<rect x="3" y="23" width="26" height="6" rx="1"/><rect x="6" y="14" width="21" height="6" rx="1"/><rect x="10" y="5" width="15" height="6" rx="1"/>'
+ },
+ {
+  name:"Лишний символ",cat:"Внимание",
+  short:"Отыщи отличие среди 36",
+  rules:"Найди символ, отличающийся от остальных. Поле 6×6. Правильный ответ даёт очко, неправильный отнимает очко. Время 15 секунд.",
+  icon:'<path d="M16 3L19 12L29 12L21 18L24 28L16 22L8 28L11 18L3 12L13 12Z"/><circle cx="16" cy="16" r="2"/>'
+ },
+ {
+  name:"Код доступа",cat:"Интеллект",
+  short:"Взломай собственную память",
+  rules:"Запомни шестизначный код и введи его на клавиатуре. Три раунда: время показа уменьшается с 2 до 1.2 секунды. Есть бонус за скорость.",
+  icon:'<rect x="5" y="13" width="22" height="16" rx="4"/><path d="M10 13V9A6 6 0 0122 9V13M16 19V24"/><circle cx="16" cy="19" r="1"/>'
+ },
+ {
+  name:"Идеальный угол",cat:"Точность",
+  short:"Почувствуй геометрию",
+  rules:"Запомни заданный угол. Перетащи луч по кругу и отпусти. Ноль расположен справа, направление — против часовой стрелки. Три попытки.",
+  icon:'<path d="M4 27H29M4 27L20 4M13 27A9 9 0 009 19"/><circle cx="4" cy="27" r="2"/>'
+ }
 ];
 
-const BOT_NAMES = [
-    "VOLT_77",
-    "N1GHT",
-    "GhostDrive",
-    "REDLINE",
-    "KIRA_X",
-    "NeonWolf",
-    "ZERO_99",
-    "BLACKOUT",
-    "RUSH_7",
-    "CyberFox",
-    "VENOM",
-    "VECTOR",
-    "TURBO_X",
-    "SPECTRE",
-    "RAVEN",
-    "ARCTIC",
-    "NITRO_01",
-    "PHANTOM",
-    "STORM_88",
-    "MIDNIGHT"
+const leagues=["Новичок","Бизнес","Акула"];
+const bets=[100,500,1000,5000];
+
+const botNames=[
+ "Alex_LA","CryptoWhale","MalibuKing","BeverlyQueen",
+ "SunsetBoss","MrMonaco","OceanEleven","GoldenWave",
+ "DiamondEva","PacificElite","LeoWest","Bella_Miami",
+ "VeniceAce","RoyalPalm","SofiaLuxury","HollywoodX",
+ "Max_Malibu","WestCoast","VelvetGold","VillaOwner"
 ];
 
-const BETS = [50, 100, 250, 500];
+const colors=[
+ "#ffd76a","#00F2FE","#FF8B73",
+ "#D8A4FF","#FFD700"
+];
 
-let selectedGame = "timer";
-let difficulty = 0;
-let selectedBet = 100;
+let username="VIP Guest";
+let tg=null;
+let selected=0;
+let league=0;
+let bet=500;
+let filter="Все";
+let screen="lobby";
+let match=null;
+let previous=null;
+let frameId=0;
+let balanceFrame=0;
+let toastTimer=0;
+let tasks=new Set();
+let audio=null;
+let storageOK=true;
 
-let currentScreen = "menu";
-let currentMatch = null;
-let previousMatch = null;
+const KEY="aurelia_club_v1";
 
-let playerName = "Racer #01";
-let tg = null;
-let storageAvailable = true;
-
-let audioContext = null;
-let gameFrame = 0;
-let balanceFrame = 0;
-let toastTimer = 0;
-let soundEnabled = true;
-
-let scheduledTasks = new Set();
-
-const reduceMotion =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function random(min, max) {
-    return min + Math.random() * (max - min);
+function load(){
+ const state={
+  balance:10000,games:0,wins:0,streak:0,
+  sound:true,pending:false
+ };
+ try{
+  const obj=JSON.parse(localStorage.getItem(KEY)||"{}");
+  for(const key of ["balance","games","wins","streak"]){
+   if(Number.isSafeInteger(obj[key])&&obj[key]>=0){
+    state[key]=obj[key];
+   }
+  }
+  state.sound=obj.sound!==false;
+  state.pending=obj.pending===true;
+ }catch(e){storageOK=false}
+ return state;
 }
 
-function randomInt(min, max) {
-    return Math.floor(random(min, max + 1));
+const data=load();
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){
+  storageOK=false;
+  $("storageWarning").classList.remove("hidden");
+ }
 }
 
-function pick(array) {
-    return array[Math.floor(Math.random() * array.length)];
+if(data.pending){
+ data.pending=false;
+ data.games++;
+ data.streak=0;
+ save();
 }
 
-function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
+/* TELEGRAM */
+
+function telegramInit(){
+ try{
+  if(!window.Telegram?.WebApp)return;
+  tg=window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  const user=tg.initDataUnsafe?.user;
+
+  if(user){
+   username=user.first_name||user.username||"VIP Guest";
+   $("username").textContent=username;
+   $("avatar").textContent=username.slice(0,1).toUpperCase();
+   if(user.photo_url){
+    const img=new Image();
+    img.alt="Профиль";
+    img.onload=()=>$("avatar").replaceChildren(img);
+    img.src=user.photo_url;
+   }
+  }
+
+  if(tg.isVersionAtLeast?.("6.1")){
+   tg.setHeaderColor("#0D0B1E");
+   tg.setBackgroundColor("#0D0B1E");
+   tg.BackButton.onClick(()=>{
+    if(screen==="game")askExit();
+    else if(screen==="settings"||screen==="result")lobby();
+   });
+   updateBack();
+  }
+
+  if(tg.isVersionAtLeast?.("7.7")){
+   tg.disableVerticalSwipes?.();
+  }
+ }catch(e){}
 }
 
-function formatNumber(value) {
-    return Math.round(value).toLocaleString("ru-RU");
+if(/tgWebApp/i.test(location.hash+location.search)){
+ const sdk=document.createElement("script");
+ sdk.src="https://telegram.org/js/telegram-web-app.js";
+ sdk.onload=telegramInit;
+ document.head.appendChild(sdk);
+}else{
+ telegramInit();
 }
 
-function fixed(value) {
-    return Number(value).toFixed(2);
+function updateBack(){
+ try{
+  if(!tg?.isVersionAtLeast?.("6.1"))return;
+  if(["game","settings","result"].includes(screen)){
+   tg.BackButton.show();
+  }else{
+   tg.BackButton.hide();
+  }
+ }catch(e){}
 }
 
-/* ==========================================
-   СОХРАНЕНИЕ ПРОГРЕССА
-========================================== */
-
-function loadData() {
-    const defaultData = {
-        balance: 1000,
-        games: 0,
-        wins: 0,
-        streak: 0,
-        rating: 1000,
-        sound: true,
-        pending: false
-    };
-
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-
-        if (!raw) {
-            return defaultData;
-        }
-
-        const saved = JSON.parse(raw);
-
-        for (const key of [
-            "balance", "games", "wins", "streak", "rating"
-        ]) {
-            if (
-                Number.isSafeInteger(saved[key]) &&
-                saved[key] >= 0
-            ) {
-                defaultData[key] = saved[key];
-            }
-        }
-
-        defaultData.sound = saved.sound !== false;
-        defaultData.pending = saved.pending === true;
-
-        return defaultData;
-
-    } catch (error) {
-        storageAvailable = false;
-        return defaultData;
-    }
+function vibrate(type="light"){
+ try{
+  if(tg?.HapticFeedback&&tg.isVersionAtLeast?.("6.1")){
+   if(["success","error","warning"].includes(type)){
+    tg.HapticFeedback.notificationOccurred(type);
+   }else{
+    tg.HapticFeedback.impactOccurred(type);
+   }
+  }else if(navigator.vibrate){
+   navigator.vibrate(
+    type==="success"?[20,35,30]:
+    type==="error"?[35,25,35]:
+    type==="medium"?18:8
+   );
+  }
+ }catch(e){}
 }
 
-let data = loadData();
-soundEnabled = data.sound;
+/* СИНТЕЗИРОВАННЫЕ ЗВУКИ */
 
-function saveData() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(data)
-        );
-    } catch (error) {
-        storageAvailable = false;
-        $("storageWarning").classList.remove("hidden");
-    }
+function initAudio(){
+ if(!data.sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audio)audio=new AC();
+  if(audio.state==="suspended")audio.resume().catch(()=>{});
+ }catch(e){}
 }
 
-/*
-Если приложение закрыли прямо во время матча,
-ставка уже была списана. Матч считается проигранным.
-*/
+function tone(f=600,d=.08,v=.035,end=f,delay=0,type="sine"){
+ if(!data.sound||!audio)return;
+ try{
+  const t=audio.currentTime+delay;
+  const o=audio.createOscillator();
+  const g=audio.createGain();
 
-if (data.pending) {
-    data.pending = false;
-    data.games++;
-    data.streak = 0;
-    data.rating = Math.max(100, data.rating - 12);
-    saveData();
+  o.type=type;
+  o.frequency.setValueAtTime(f,t);
+  o.frequency.exponentialRampToValueAtTime(
+   Math.max(1,end),t+d
+  );
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(v,t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+d);
+
+  o.connect(g);
+  g.connect(audio.destination);
+
+  o.start(t);
+  o.stop(t+d+.02);
+  o.onended=()=>{o.disconnect();g.disconnect()};
+ }catch(e){}
 }
 
-/* ==========================================
-   ПОДКЛЮЧЕНИЕ TELEGRAM
-========================================== */
-
-function initTelegram() {
-    if (!window.Telegram || !window.Telegram.WebApp) {
-        return;
-    }
-
-    try {
-        tg = window.Telegram.WebApp;
-
-        tg.ready();
-        tg.expand();
-
-        if (tg.isVersionAtLeast?.("6.1")) {
-            tg.setHeaderColor("#090A0F");
-            tg.setBackgroundColor("#090A0F");
-        }
-
-        if (tg.isVersionAtLeast?.("7.7")) {
-            tg.disableVerticalSwipes?.();
-        }
-
-        const user = tg.initDataUnsafe?.user;
-
-        if (user) {
-            playerName =
-                user.first_name ||
-                user.username ||
-                "Racer #01";
-
-            $("profileName").textContent = playerName;
-            $("matchName").textContent = playerName;
-
-            $("avatar").textContent =
-                playerName.slice(0, 2).toUpperCase();
-
-            if (user.photo_url) {
-                const image = new Image();
-
-                image.alt = "Аватар";
-
-                image.onload = () => {
-                    $("avatar").replaceChildren(image);
-                };
-
-                image.src = user.photo_url;
-            }
-        }
-
-        if (tg.isVersionAtLeast?.("6.1")) {
-            tg.BackButton.onClick(() => {
-                if (currentScreen === "game") {
-                    openExitDialog();
-                } else if (currentScreen === "result") {
-                    goMenu();
-                }
-            });
-
-            updateTelegramBackButton();
-        }
-
-    } catch (error) {
-        console.log("Запущен браузерный режим");
-    }
+function click(){
+ initAudio();
+ tone(620,.065,.032,920);
+ vibrate();
 }
 
-function updateTelegramBackButton() {
-    try {
-        if (!tg?.isVersionAtLeast?.("6.1")) return;
-
-        if (
-            currentScreen === "game" ||
-            currentScreen === "result"
-        ) {
-            tg.BackButton.show();
-        } else {
-            tg.BackButton.hide();
-        }
-    } catch (error) {}
+function good(){
+ tone(830,.13,.04,1350);
+ vibrate("light");
 }
 
-/*
-Официальный Telegram SDK загружается отдельно.
-Если соединения нет, игры продолжают работать.
-*/
-
-if (/tgWebApp/i.test(location.hash + location.search)) {
-    const telegramScript = document.createElement("script");
-
-    telegramScript.src =
-        "https://telegram.org/js/telegram-web-app.js";
-
-    telegramScript.async = true;
-    telegramScript.onload = initTelegram;
-
-    document.head.appendChild(telegramScript);
-} else {
-    initTelegram();
+function bad(){
+ tone(185,.19,.055,70,0,"triangle");
+ vibrate("error");
+ shake();
 }
 
-/* ==========================================
-   ВИБРАЦИЯ
-========================================== */
-
-function haptic(type = "light") {
-    try {
-        if (
-            tg?.HapticFeedback &&
-            tg.isVersionAtLeast?.("6.1")
-        ) {
-            if (["success", "error", "warning"].includes(type)) {
-                tg.HapticFeedback.notificationOccurred(type);
-            } else {
-                tg.HapticFeedback.impactOccurred(type);
-            }
-
-            return;
-        }
-
-        if (navigator.vibrate) {
-            const patterns = {
-                light: 8,
-                medium: 18,
-                heavy: 30,
-                success: [20, 35, 25],
-                error: [40, 35, 40],
-                warning: 25
-            };
-
-            navigator.vibrate(patterns[type] || 10);
-        }
-    } catch (error) {}
+function victory(){
+ tone(320,.38,.05,1100,0,"triangle");
+ tone(740,.46,.035,1600,.09);
+ tone(1500,.55,.025,2200,.18);
 }
 
-/* ==========================================
-   СИНТЕЗ ЗВУКОВ
-========================================== */
-
-function initAudio() {
-    if (!soundEnabled) return;
-
-    try {
-        if (!audioContext) {
-            const AudioClass =
-                window.AudioContext ||
-                window.webkitAudioContext;
-
-            if (!AudioClass) return;
-
-            audioContext = new AudioClass();
-        }
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume().catch(() => {});
-        }
-    } catch (error) {}
+function soundUI(){
+ $("waves").classList.toggle("hidden",!data.sound);
+ $("cross").classList.toggle("hidden",data.sound);
+ $("sound").setAttribute("aria-pressed",String(data.sound));
 }
 
-function tone(
-    frequency,
-    duration = .08,
-    type = "sine",
-    volume = .045,
-    endFrequency = frequency,
-    delay = 0
-) {
-    if (!soundEnabled || !audioContext) return;
-
-    try {
-        const time = audioContext.currentTime + delay;
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = type;
-
-        oscillator.frequency.setValueAtTime(
-            frequency,
-            time
-        );
-
-        oscillator.frequency.exponentialRampToValueAtTime(
-            Math.max(1, endFrequency),
-            time + duration
-        );
-
-        gain.gain.setValueAtTime(.0001, time);
-
-        gain.gain.exponentialRampToValueAtTime(
-            volume,
-            time + .008
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            .0001,
-            time + duration
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.start(time);
-        oscillator.stop(time + duration + .02);
-
-        oscillator.onended = () => {
-            oscillator.disconnect();
-            gain.disconnect();
-        };
-
-    } catch (error) {}
-}
-
-const sfx = {
-    click() {
-        tone(580, .055, "sine", .036, 950);
-    },
-
-    search() {
-        tone(260, .2, "sine", .035, 650);
-    },
-
-    found() {
-        tone(550, .13, "triangle", .045, 970);
-        tone(1100, .14, "sine", .025, 1300, .1);
-    },
-
-    start() {
-        tone(340, .15, "triangle", .055, 880);
-    },
-
-    tick(level) {
-        tone(400 + level * 55, .045, "sine", .025);
-    },
-
-    correct() {
-        tone(780, .10, "sine", .04, 1200);
-    },
-
-    hit() {
-        tone(180, .09, "triangle", .06, 900);
-        tone(1300, .12, "sine", .025, 1800);
-    },
-
-    error() {
-        tone(200, .22, "triangle", .065, 75);
-    },
-
-    victory() {
-        tone(350, .36, "triangle", .055, 1050);
-        tone(730, .45, "sine", .038, 1600, .08);
-        tone(1400, .55, "sine", .022, 2100, .18);
-    },
-
-    defeat() {
-        tone(310, .35, "triangle", .06, 95);
-        tone(150, .25, "sine", .035, 65, .12);
-    }
+$("sound").onclick=()=>{
+ data.sound=!data.sound;
+ save();
+ soundUI();
+ click();
 };
 
-function renderSound() {
-    $("soundButton").classList.toggle(
-        "off",
-        !soundEnabled
-    );
+document.addEventListener("pointerdown",initAudio,{passive:true});
+document.addEventListener("keydown",initAudio);
 
-    $("soundWaves").classList.toggle(
-        "hidden",
-        !soundEnabled
-    );
+/* АНИМИРОВАННЫЙ ЗАКАТ */
 
-    $("soundCross").classList.toggle(
-        "hidden",
-        soundEnabled
-    );
+const bg=$("landscape");
+const ctx=bg.getContext("2d");
+const fx=$("fireworks");
+const fc=fx.getContext("2d");
 
-    $("soundButton").setAttribute(
-        "aria-pressed",
-        String(soundEnabled)
-    );
+let W=0,H=0;
+let backgroundLayer=document.createElement("canvas");
+let goldDust=[];
+let sparks=[];
+let fxFrame=0;
+let lastFx=0;
+
+function resize(){
+ W=innerWidth;
+ H=innerHeight;
+ const ratio=Math.min(devicePixelRatio||1,2);
+
+ for(const c of [bg,fx]){
+  c.width=Math.round(W*ratio);
+  c.height=Math.round(H*ratio);
+  c.getContext("2d").setTransform(ratio,0,0,ratio,0,0);
+ }
+
+ backgroundLayer.width=Math.round(W*ratio);
+ backgroundLayer.height=Math.round(H*ratio);
+
+ const c=backgroundLayer.getContext("2d");
+ c.setTransform(ratio,0,0,ratio,0,0);
+
+ const horizon=H*.32;
+
+ const sky=c.createLinearGradient(0,0,0,horizon);
+ sky.addColorStop(0,"#100d29");
+ sky.addColorStop(.39,"#42204e");
+ sky.addColorStop(.72,"#a44161");
+ sky.addColorStop(.9,"#f06b57");
+ sky.addColorStop(1,"#ffbf72");
+ c.fillStyle=sky;
+ c.fillRect(0,0,W,horizon);
+
+ const sunX=W*.71;
+ const sunY=horizon*.76;
+ const radius=Math.min(W*.13,67);
+
+ const glow=c.createRadialGradient(
+  sunX,sunY,2,sunX,sunY,radius*3.3
+ );
+ glow.addColorStop(0,"#ffebacb0");
+ glow.addColorStop(.36,"#ffaf6550");
+ glow.addColorStop(1,"#ff7f4400");
+ c.fillStyle=glow;
+ c.fillRect(0,0,W,horizon);
+
+ const sun=c.createLinearGradient(
+  0,sunY-radius,0,sunY+radius
+ );
+ sun.addColorStop(0,"#fff3b5");
+ sun.addColorStop(1,"#ffb16b");
+
+ c.fillStyle=sun;
+ c.beginPath();
+ c.arc(sunX,sunY,radius,0,Math.PI*2);
+ c.fill();
+
+ const ocean=c.createLinearGradient(0,horizon,0,H);
+ ocean.addColorStop(0,"#6b405b");
+ ocean.addColorStop(.12,"#24445a");
+ ocean.addColorStop(.35,"#172b44");
+ ocean.addColorStop(.65,"#15102c");
+ ocean.addColorStop(1,"#0D0B1E");
+ c.fillStyle=ocean;
+ c.fillRect(0,horizon,W,H-horizon);
+
+ for(let i=0;i<3;i++){
+  c.beginPath();
+  c.moveTo(0,horizon+10);
+  for(let x=0;x<=W+10;x+=10){
+   const a=x/W;
+   const wave=Math.sin(a*10+i*2.1)*9+
+    Math.sin(a*25+i)*4+Math.cos(a*5)*7;
+   const y=horizon-14-i*4-wave
+    +a*42;
+   c.lineTo(x,Math.min(horizon+6,y));
+  }
+  c.lineTo(W,horizon+9);
+  c.lineTo(0,horizon+9);
+  c.closePath();
+  c.fillStyle=["#69354c","#41283f","#271c37"][i];
+  c.fill();
+ }
+
+ c.fillStyle="#141024";
+ c.beginPath();
+ c.moveTo(0,horizon+12);
+ c.quadraticCurveTo(W*.2,horizon+25,W*.37,horizon+70);
+ c.quadraticCurveTo(W*.62,horizon+130,W,horizon+150);
+ c.lineTo(W,H);
+ c.lineTo(0,H);
+ c.closePath();
+ c.globalAlpha=.37;
+ c.fill();
+ c.globalAlpha=1;
+
+ function palm(x,y,s,flip){
+  c.save();
+  c.translate(x,y);
+  c.scale(s*flip,s);
+
+  c.fillStyle="#120e24";
+  c.beginPath();
+  c.moveTo(-7,0);
+  c.quadraticCurveTo(-3,-87,18,-154);
+  c.lineTo(25,-153);
+  c.quadraticCurveTo(4,-80,8,0);
+  c.closePath();
+  c.fill();
+
+  c.translate(21,-151);
+
+  for(let i=0;i<10;i++){
+   c.save();
+   c.rotate((i-4.5)*.37);
+   c.beginPath();
+   c.moveTo(0,0);
+   c.quadraticCurveTo(18,-42,65,-28);
+   c.quadraticCurveTo(29,-30,0,0);
+   c.fill();
+
+   for(let j=1;j<12;j++){
+    const t=j/12;
+    const px=36*t*(1-t)+65*t*t;
+    const py=-84*t*(1-t)-28*t*t;
+    c.beginPath();
+    c.moveTo(px,py);
+    c.lineTo(px+2,py+15*(1-t)+3);
+    c.lineTo(px+5,py+1);
+    c.fill();
+   }
+   c.restore();
+  }
+  c.restore();
+ }
+
+ palm(-4,horizon+88,1.12,1);
+ palm(W+8,horizon+50,.92,-1);
+ palm(W*.1,horizon+112,.56,1);
+
+ const shade=c.createLinearGradient(0,0,0,H);
+ shade.addColorStop(0,"#0D0B1E20");
+ shade.addColorStop(.26,"#0D0B1E00");
+ shade.addColorStop(.54,"#0D0B1E77");
+ shade.addColorStop(1,"#0D0B1Ed5");
+ c.fillStyle=shade;
+ c.fillRect(0,0,W,H);
+
+ goldDust=Array.from({length:55},()=>({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  r:rand(.4,1.8),
+  speed:rand(3,13),
+  phase:rand(0,6.28)
+ }));
+
+ drawBackground(now());
 }
 
-$("soundButton").addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    data.sound = soundEnabled;
+function drawBackground(t){
+ ctx.clearRect(0,0,W,H);
+ ctx.drawImage(backgroundLayer,0,0,W,H);
 
-    initAudio();
+ const sec=t/1000;
+ const horizon=H*.32;
 
-    if (soundEnabled) {
-        sfx.click();
+ const shimmer=ctx.createRadialGradient(
+  W*.71,horizon*.82,0,
+  W*.71,horizon*.82,135
+ );
+ shimmer.addColorStop(
+  0,"rgba(255,196,112,"+(.08+.04*Math.sin(sec*.7))+")"
+ );
+ shimmer.addColorStop(1,"rgba(255,130,90,0)");
+ ctx.fillStyle=shimmer;
+ ctx.fillRect(0,0,W,H*.5);
+
+ for(let i=0;i<58;i++){
+  const y=horizon+10+i*2.8;
+  const x=W*.71+Math.sin(i*7.1+sec*.5)*i*.8;
+  const length=4+(i%8)*2+Math.sin(sec*1.7+i)*4;
+  ctx.fillStyle=`rgba(255,210,134,${.22*(1-i/62)})`;
+  ctx.fillRect(x-length/2,y,length,1);
+ }
+
+ for(const p of goldDust){
+  const y=((p.y-sec*p.speed)%H+H)%H;
+  const x=p.x+Math.sin(sec*.45+p.phase)*8;
+  ctx.globalAlpha=.25+.2*Math.sin(sec*1.3+p.phase);
+  ctx.beginPath();
+  ctx.arc(x,y,p.r,0,Math.PI*2);
+  ctx.fillStyle="#FFDD8C";
+  ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+let lastBG=0;
+function backgroundLoop(t){
+ if(t-lastBG>32&&!document.hidden){
+  drawBackground(t);
+  lastBG=t;
+ }
+ requestAnimationFrame(backgroundLoop);
+}
+if(!reduced)requestAnimationFrame(backgroundLoop);
+
+/* ЗОЛОТОЙ САЛЮТ */
+
+function burst(x=W/2,y=H*.34,n=90){
+ if(reduced)return;
+ for(let i=0;i<n;i++){
+  const a=rand(0,Math.PI*2);
+  const speed=rand(2,9);
+  sparks.push({
+   x,y,vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed-2.5,
+   size:rand(1.4,4.5),
+   life:1,
+   spin:rand(-.2,.2),
+   angle:rand(0,6),
+   color:pick(["#FFD700","#FFF1B2","#F5AF19",
+    "#FFFFFF","#FF9563","#FFE194"])
+  });
+ }
+ if(!fxFrame){
+  lastFx=now();
+  fxFrame=requestAnimationFrame(drawFire);
+ }
+}
+
+function drawFire(t){
+ const dt=Math.min((t-lastFx)/16.67,2);
+ lastFx=t;
+ fc.clearRect(0,0,W,H);
+
+ for(const p of sparks){
+  p.x+=p.vx*dt;
+  p.y+=p.vy*dt;
+  p.vy+=.15*dt;
+  p.angle+=p.spin*dt;
+  p.life-=.011*dt;
+
+  fc.save();
+  fc.translate(p.x,p.y);
+  fc.rotate(p.angle);
+  fc.globalAlpha=Math.max(0,p.life);
+  fc.fillStyle=p.color;
+  fc.fillRect(-p.size/2,-p.size,p.size,p.size*2);
+  fc.restore();
+ }
+
+ sparks=sparks.filter(p=>p.life>0&&p.y<H+30);
+
+ if(sparks.length){
+  fxFrame=requestAnimationFrame(drawFire);
+ }else{
+  fxFrame=0;
+  fc.clearRect(0,0,W,H);
+ }
+}
+
+/* ОБЩАЯ ЛОГИКА */
+
+function toast(text){
+ clearTimeout(toastTimer);
+ $("toast").textContent=text;
+ $("toast").classList.remove("hidden");
+ toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),2300);
+}
+
+function shake(){
+ if(reduced)return;
+ $("app").classList.remove("shake");
+ void $("app").offsetWidth;
+ $("app").classList.add("shake");
+}
+
+function show(id){
+ screen=id;
+ for(const name of ["lobby","settings","search","game","result"]){
+  $(name).classList.toggle("hidden",name!==id);
+ }
+ window.scrollTo(0,0);
+ updateBack();
+}
+
+function later(fn,ms){
+ const job=setTimeout(()=>{
+  tasks.delete(job);
+  fn();
+ },ms);
+ tasks.add(job);
+ return job;
+}
+
+function clearGame(){
+ cancelAnimationFrame(frameId);
+ frameId=0;
+ tasks.forEach(t=>clearTimeout(t));
+ tasks.clear();
+ if($("exitDialog").open)$("exitDialog").close();
+}
+
+function animateMoney(from,to){
+ cancelAnimationFrame(balanceFrame);
+ if(reduced||from===to){
+  $("wallet").textContent=money(to);
+  return;
+ }
+ const start=now();
+
+ $("wallet").classList.remove("pop");
+ void $("wallet").offsetWidth;
+ $("wallet").classList.add("pop");
+
+ function draw(t){
+  const k=clamp((t-start)/850,0,1);
+  $("wallet").textContent=money(
+   from+(to-from)*(1-Math.pow(1-k,3))
+  );
+  if(k<1)balanceFrame=requestAnimationFrame(draw);
+ }
+ balanceFrame=requestAnimationFrame(draw);
+}
+
+function stats(){
+ $("statGames").textContent=data.games;
+ $("statWins").textContent=
+  (data.games?Math.round(100*data.wins/data.games):0)+"%";
+ $("statStreak").textContent=data.streak;
+ $("storageWarning").classList.toggle("hidden",storageOK);
+}
+
+function refill(){
+ if(!["lobby","settings"].includes(screen))return;
+ const old=data.balance;
+ data.balance+=5000;
+ save();
+ animateMoney(old,data.balance);
+ victory();
+ vibrate("success");
+ burst(W/2,H*.25,50);
+ toast("Начислено $5,000 игровых долларов");
+ if(screen==="settings")renderSettings();
+}
+
+$("refill").onclick=refill;
+$("settingsRefill").onclick=refill;
+
+function icon(i){
+ return `<svg viewBox="0 0 32 32" fill="none"
+ stroke="currentColor" stroke-width="1.8"
+ stroke-linecap="round" stroke-linejoin="round">
+ ${games[i].icon}</svg>`;
+}
+
+function renderCards(){
+ const cats=["Все","Реакция","Интеллект",
+  "Точность","Внимание","Интуиция"];
+ $("tabs").innerHTML=cats.map(c=>
+  `<button class="tab ${c===filter?"active":""}"
+   data-filter="${c}">${c}</button>`
+ ).join("");
+
+ $("cards").innerHTML="";
+ let count=0;
+
+ games.forEach((g,i)=>{
+  if(filter!=="Все"&&filter!==g.cat)return;
+
+  count++;
+  const b=document.createElement("button");
+  b.className="card";
+  const color=colors[i%colors.length];
+  b.style.setProperty("--accent",color);
+  b.style.setProperty("--tint",color+"20");
+  b.innerHTML=`
+   <span class="number">${String(i+1).padStart(2,"0")}</span>
+   <div class="card-icon">${icon(i)}</div>
+   <b>${g.name}</b>
+   <small>${g.short}</small>
+   <span class="category">${g.cat.toUpperCase()}</span>
+   <span class="arrow">↗</span>`;
+
+  b.onclick=()=>{
+   click();
+   selected=i;
+   renderSettings();
+   show("settings");
+  };
+  $("cards").appendChild(b);
+ });
+
+ $("gameCount").textContent=count+" / 15";
+}
+
+$("tabs").onclick=e=>{
+ const b=e.target.closest("[data-filter]");
+ if(!b)return;
+ filter=b.dataset.filter;
+ click();
+ renderCards();
+};
+
+function lobby(){
+ clearGame();
+ match=null;
+ cancelAnimationFrame(balanceFrame);
+ $("wallet").textContent=money(data.balance);
+ stats();
+ show("lobby");
+}
+
+$("backLobby").onclick=()=>{click();lobby()};
+$("resultLobby").onclick=()=>{click();lobby()};
+
+function renderSettings(){
+ const g=games[selected];
+
+ $("selectedIcon").innerHTML=icon(selected);
+ $("selectedTitle").textContent=g.name;
+ $("selectedRules").textContent=g.rules;
+ $("leagueHint").textContent=[
+  "Лёгкий старт","Серьёзная игра","Высший класс"
+ ][league];
+
+ if(bet>data.balance){
+  bet=[...bets].reverse().find(b=>b<=data.balance)||100;
+ }
+
+ $("leagues").innerHTML=leagues.map((x,i)=>
+  `<button class="option ${i===league?"active":""}"
+   data-league="${i}">${x}</button>`
+ ).join("");
+
+ $("bets").innerHTML=bets.map(x=>
+  `<button class="option ${bet===x?"active":""}"
+   data-bet="${x}" ${x>data.balance?"disabled":""}>
+   ${money(x)}</button>`
+ ).join("");
+
+ $("potential").textContent=money(bet*1.85);
+ $("play").disabled=data.balance<bet;
+ $("play").textContent=data.balance>=bet?
+  "НАЙТИ СОПЕРНИКА":"НЕДОСТАТОЧНО СРЕДСТВ";
+}
+
+$("leagues").onclick=e=>{
+ const b=e.target.closest("[data-league]");
+ if(!b)return;
+ league=Number(b.dataset.league);
+ click();
+ renderSettings();
+};
+
+$("bets").onclick=e=>{
+ const b=e.target.closest("[data-bet]");
+ if(!b||b.disabled)return;
+ bet=Number(b.dataset.bet);
+ click();
+ renderSettings();
+};
+
+/* СОПЕРНИКИ И СИСТЕМА ОЧКОВ */
+
+function makeBot(l){
+ const ranges=[[800,1100],[1150,1550],[1600,2300]];
+ return {
+  name:pick(botNames),
+  rating:int(...ranges[l])
+ };
+}
+
+function botScore(id,l){
+ const intervals=[
+  [[15,65],[5,28],[1,12]],
+  [[650,1180],[1050,1510],[1430,1740]],
+  [[115,390],[275,570],[475,720]],
+  [[0,230],[100,350],[230,415]],
+  [[3,8],[7,14],[12,21]],
+  [[3,7],[6,12],[10,17]],
+  [[65,85],[81,94],[92,99]],
+  [[2,4],[3,6],[4,8]],
+  [[48,77],[69,91],[86,99]],
+  [[5,11],[10,18],[16,26]],
+  [[295,510],[205,315],[150,230]],
+  [[2,5],[4,8],[7,10]],
+  [[3,8],[7,14],[11,20]],
+  [[700,1290],[1170,1710],[1660,2020]],
+  [[10,34],[4,15],[1,7]]
+ ];
+
+ if(id===7){
+  const target=int(...intervals[id][l]);
+  const traps=new Set(shuffle(
+   Array.from({length:16},(_,i)=>i)
+  ).slice(0,3));
+
+  for(let i=0;i<target;i++){
+   if(traps.has(i))return 0;
+  }
+  return target;
+ }
+
+ if(id===1){
+  let points=0;
+  for(let n=4;n<=6;n++){
+   let hits=0;
+   for(let i=0;i<n;i++){
+    if(Math.random()<[.65,.84,.96][l])hits++;
+   }
+   points+=hits*100+Math.round(
+    rand(...[[25,58],[47,80],[65,94]][l])*hits/n
+   );
+  }
+  return points;
+ }
+
+ if(id===2){
+  let points=0,hits=0;
+  for(let i=0;i<5;i++){
+   if(Math.random()<[.5,.75,.94][l]-hits*.035){
+    points+=int(...[[100,135],[110,145],[125,150]][l]);
+    hits++;
+   }
+  }
+  return points;
+ }
+
+ if(id===3){
+  let points=0;
+  for(let i=0;i<3;i++){
+   if(Math.random()<[.48,.74,.93][l]){
+    points+=int(...[[105,128],[115,139],[127,147]][l]);
+   }
+  }
+  return points;
+ }
+
+ if(id===13){
+  let points=0;
+  for(let r=0;r<3;r++){
+   let digits=0;
+   for(let i=0;i<6;i++){
+    if(Math.random()<[.65,.85,.97][l])digits++;
+   }
+   points+=digits*100;
+   if(digits===6)points+=int(40,90);
+  }
+  return points;
+ }
+
+ return int(...intervals[id][l]);
+}
+
+function startMatch(rematch=false){
+ if(!["settings","result"].includes(screen))return;
+
+ if(rematch&&previous){
+  selected=previous.id;
+  bet=previous.bet;
+  league=previous.league;
+ }
+
+ if(data.balance<bet){
+  toast("Недостаточно игровых долларов");
+  return;
+ }
+
+ initAudio();
+ clearGame();
+
+ const bot=rematch&&previous?
+  {...previous.bot}:makeBot(league);
+
+ const old=data.balance;
+ data.balance-=bet;
+ data.pending=true;
+ save();
+ animateMoney(old,data.balance);
+
+ match={
+  id:selected,bot,league,bet,
+  botScore:botScore(selected,league),
+  done:false
+ };
+
+ $("searchLeague").textContent=
+  leagues[league].toUpperCase()+" • "+money(bet);
+
+ $("searchTitle").textContent=rematch?
+  "Подготовка реванша":"Поиск соперника";
+
+ $("searchInfo").textContent="Подбор компьютерного соперника";
+ $("searchBar").style.width="0%";
+ show("search");
+ vibrate("medium");
+ tone(250,.25,.04,780);
+
+ const start=now();
+ let last=-1;
+
+ function scan(t){
+  const p=clamp((t-start)/1500,0,1);
+  $("searchBar").style.width=p*100+"%";
+
+  const step=Math.floor(p*15);
+  if(step!==last){
+   last=step;
+   $("searchName").textContent=rematch?bot.name:pick(botNames);
+   if(step%4===0)tone(410+step*25,.06,.025);
+  }
+
+  if(p<1){
+   frameId=requestAnimationFrame(scan);
+  }else{
+   $("searchTitle").textContent="Соперник найден";
+   $("searchName").textContent=bot.name;
+   $("searchInfo").textContent="БОТ • Рейтинг "+bot.rating;
+   good();
+   later(launch,600);
+  }
+ }
+
+ frameId=requestAnimationFrame(scan);
+}
+
+$("play").onclick=()=>startMatch(false);
+$("rematch").onclick=()=>startMatch(true);
+
+function launch(){
+ if(!match||match.done)return;
+
+ $("matchPlayer").textContent=username;
+ $("matchBot").textContent=match.bot.name;
+ $("matchRating").textContent="БОТ • "+match.bot.rating;
+
+ $("matchInfo").textContent=
+  money(match.bet)+" • "+leagues[match.league];
+
+ show("game");
+
+ const g=games[match.id];
+ $("stage").innerHTML=`
+  <div class="kicker">
+   ${String(match.id+1).padStart(2,"0")} / 15
+  </div>
+  <h2>${g.name}</h2>
+  <p class="description">${g.rules}</p>
+  <div id="arena"></div>`;
+
+ const runners=[
+  timerGame,memoryGame,sniperGame,silhouetteGame,
+  ()=>speedGrid(false),mathGame,centerGame,safeGame,
+  rhythmGame,sortGame,flashGame,towerGame,
+  ()=>speedGrid(true),codeGame,angleGame
+ ];
+
+ runners[match.id]();
+}
+
+/* ИНСТРУМЕНТЫ ДЛЯ ИГР */
+
+function arena(html){
+ $("arena").innerHTML=html;
+}
+
+function note(text,color=""){
+ if(!$("note"))return;
+ $("note").textContent=text;
+ $("note").style.color=color||"#d5cce0";
+}
+
+function progress(value){
+ const b=$("progress");
+ if(!b)return;
+ value=clamp(value,0,1);
+ b.style.width=value*100+"%";
+ b.style.background=value>.5?"#FFD700":
+  value>.22?"#F5AF19":"#FF4E50";
+}
+
+function loop(fn){
+ cancelAnimationFrame(frameId);
+
+ const current=match;
+ function draw(t){
+  if(!match||match!==current||match.done)return;
+  if(fn(t)!==false)frameId=requestAnimationFrame(draw);
+ }
+ frameId=requestAnimationFrame(draw);
+}
+
+function stopLoop(){
+ cancelAnimationFrame(frameId);
+ frameId=0;
+}
+
+function instant(button,fn){
+ button.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button!==0||button.disabled)return;
+  e.preventDefault();
+  fn(now(),e);
+ });
+
+ button.addEventListener("click",e=>{
+  if(e.detail===0&&!button.disabled)fn(now(),e);
+ });
+}
+
+function grid(n,fn){
+ const board=$("board");
+ board.style.gridTemplateColumns=`repeat(${n},1fr)`;
+ board.replaceChildren();
+
+ const cells=[];
+
+ for(let i=0;i<n*n;i++){
+  const b=document.createElement("button");
+  b.className="tile";
+  b.setAttribute("aria-label","Ячейка "+(i+1));
+  b.onclick=()=>fn(i,b);
+  board.appendChild(b);
+  cells.push(b);
+ }
+ return cells;
+}
+
+function startButton(fn){
+ $("start").onclick=()=>{
+  click();
+  $("start").remove();
+  fn();
+ };
+}
+
+const startHTML=`<button class="primary" id="start">НАЧАТЬ</button>`;
+const noteHTML=`<div class="game-note" id="note"></div>`;
+const barHTML=`<div class="bar"><div id="progress"></div></div>`;
+
+function countdown(ms,end,onFrame){
+ const start=now();
+ loop(t=>{
+  const elapsed=t-start;
+  const remaining=Math.max(0,ms-elapsed);
+  progress(remaining/ms);
+  if(onFrame)onFrame(remaining,elapsed);
+  if(elapsed>=ms){
+   end();
+   return false;
+  }
+ });
+}
+
+function canvasArea(id,w,h){
+ const canvas=$(id);
+ const ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(w*ratio);
+ canvas.height=Math.round(h*ratio);
+ const c=canvas.getContext("2d");
+ c.setTransform(ratio,0,0,ratio,0,0);
+ return c;
+}
+
+/* 01 — СЛЕПОЙ ТАЙМЕР */
+
+function timerGame(){
+ arena(`
+  <div class="timer-circle" id="timerCircle">
+   <strong id="timerValue">0.00</strong>
+  </div>
+  ${noteHTML}
+  <button class="primary action" id="timerButton">СТАРТ</button>
+ `);
+
+ let running=false,done=false,start=0;
+ let lastTick=-1,blind=false;
+ note("Цель — ровно 5.00 секунды");
+
+ function stop(t){
+  if(!running||done)return;
+  done=true;
+  running=false;
+  stopLoop();
+
+  const cs=clamp(Math.round((t-start)/10),0,1000);
+  const error=Math.abs(500-cs);
+
+  $("timerCircle").classList.remove("blind");
+  $("timerValue").textContent=(cs/100).toFixed(2);
+  $("timerButton").disabled=true;
+
+  note("Отклонение: "+(error/100).toFixed(2)+" сек.");
+  good();
+
+  later(()=>finish(error,{
+   description:"Твоё время: "+(cs/100).toFixed(2)+" сек."
+  }),850);
+ }
+
+ instant($("timerButton"),t=>{
+  if(done)return;
+  if(running){
+   stop(t);
+   return;
+  }
+
+  start=t;
+  running=true;
+  $("timerButton").textContent="СТОП";
+  $("timerButton").classList.add("danger");
+
+  loop(time=>{
+   const elapsed=Math.max(0,(time-start)/1000);
+
+   if(elapsed>=10){
+    stop(start+10000);
+    return false;
+   }
+
+   if(elapsed<2){
+    $("timerValue").textContent=elapsed.toFixed(2);
+    const tick=Math.floor(elapsed*4);
+    if(tick!==lastTick){
+     lastTick=tick;
+     tone(430+tick*65,.045,.024);
     }
-
-    haptic("light");
-    saveData();
-    renderSound();
-});
-
-document.addEventListener("pointerdown", initAudio, {
-    passive: true
-});
-
-document.addEventListener("keydown", initAudio);
-
-/* ==========================================
-   ЭФФЕКТЫ И ИНТЕРФЕЙС
-========================================== */
-
-function shake() {
-    if (reduceMotion) return;
-
-    const app = $("app");
-
-    app.classList.remove("shake");
-    void app.offsetWidth;
-    app.classList.add("shake");
+   }else if(!blind){
+    blind=true;
+    $("timerCircle").classList.add("blind");
+    note("Почувствуй момент…");
+   }
+  });
+ });
 }
 
-function toast(message) {
-    clearTimeout(toastTimer);
+/* 02 — МАТРИЦА ПАМЯТИ */
 
-    $("toast").textContent = message;
-    $("toast").classList.remove("hidden");
+function memoryGame(){
+ arena(`
+  <div class="row">
+   <span id="round">РАУНД 1 / 3</span>
+   <span class="gold" id="points">0 ОЧКОВ</span>
+  </div>
+  ${barHTML}
+  <div class="board" id="board"></div>
+  ${noteHTML}${startHTML}
+ `);
 
-    toastTimer = setTimeout(() => {
-        $("toast").classList.add("hidden");
-    }, 2400);
+ let round=0,total=0,count=0;
+ let targets=new Set(),chosen=new Set();
+ let mode="ready",hits=0,start=0;
+
+ const cells=grid(5,(i,b)=>{
+  if(mode!=="answer"||chosen.has(i))return;
+
+  const elapsed=now()-start;
+
+  if(elapsed>=10000){
+   end(10000);
+   return;
+  }
+
+  chosen.add(i);
+  if(targets.has(i)){
+   hits++;
+   b.classList.add("good");
+   good();
+  }else{
+   b.classList.add("bad");
+   bad();
+  }
+
+  note("Выбрано "+chosen.size+" / "+count);
+
+  if(chosen.size===count)end(elapsed);
+ });
+
+ function begin(){
+  round++;
+  count=3+round;
+  hits=0;
+  mode="preview";
+  chosen=new Set();
+
+  targets=new Set(
+   shuffle(Array.from({length:25},(_,i)=>i)).slice(0,count)
+  );
+
+  $("round").textContent="РАУНД "+round+" / 3";
+  note("Запомни "+count+" ячеек","#FFD700");
+
+  cells.forEach((b,i)=>{
+   b.className="tile";
+   if(targets.has(i))b.classList.add("lit");
+  });
+
+  tone(350,.15,.04,880);
+
+  countdown(1500,()=>{
+   cells.forEach(b=>b.classList.remove("lit"));
+   mode="answer";
+   start=now();
+   note("Повтори комбинацию");
+   countdown(10000,()=>end(10000));
+  });
+ }
+
+ function end(elapsed){
+  if(mode!=="answer")return;
+  mode="wait";
+  stopLoop();
+
+  const score=hits*100+
+   Math.round(Math.max(0,10000-elapsed)/100*hits/count);
+
+  total+=score;
+  $("points").textContent=total+" ОЧКОВ";
+
+  cells.forEach((b,i)=>{
+   if(targets.has(i)&&!chosen.has(i))b.classList.add("missed");
+  });
+
+  note(hits+" / "+count+" верно • +"+score,
+   hits===count?"#6BFFBC":"#FFD700");
+
+  if(hits===count)burst(W/2,H*.5,25);
+
+  later(()=>{
+   if(round<3)begin();
+   else finish(total);
+  },1150);
+ }
+
+ startButton(begin);
 }
 
-function showScreen(name) {
-    currentScreen = name;
+/* 03 — СНАЙПЕР */
 
-    for (const id of ["menu", "search", "game", "result"]) {
-        $(id).classList.toggle("hidden", id !== name);
-    }
+function sniperGame(){
+ arena(`
+  <div class="score" id="points">0</div>
+  <div class="row">
+   <span id="shots">ПОПЫТКА 1 / 5</span>
+   <span class="gold" id="hits">0 ПОПАДАНИЙ</span>
+  </div>
+  <div class="track" id="track">
+   <div class="target" id="target"></div>
+   <div class="beam" id="beam"></div>
+  </div>
+  ${noteHTML}
+  <button class="primary action" id="fire">НАЧАТЬ</button>
+ `);
 
-    window.scrollTo(0, 0);
-    updateTelegramBackButton();
+ let mode="ready",attempt=0,hits=0,points=0;
+ let start=0,width=.23,center=.5,speed=1,direction=1;
+
+ function position(t){
+  const a=Math.max(0,t-start)/1000*speed%2;
+  const x=a<=1?a:2-a;
+  return direction===1?x:1-x;
+ }
+
+ function begin(){
+  mode="run";
+  width=Math.max(.085,.23-hits*.032);
+  center=rand(.22,.78);
+  speed=1.03+hits*.18;
+  direction=Math.random()<.5?1:-1;
+
+  $("target").style.width=width*100+"%";
+  $("target").style.left=(center-width/2)*100+"%";
+  $("shots").textContent="ПОПЫТКА "+(attempt+1)+" / 5";
+  $("fire").disabled=false;
+  $("fire").textContent="ОГОНЬ";
+  $("fire").classList.add("danger");
+
+  note("Останови луч внутри золотой зоны");
+  start=now();
+
+  loop(t=>{
+   $("beam").style.left=position(t)*100+"%";
+   if(t-start>=8000){
+    shoot(t,true);
+    return false;
+   }
+  });
+ }
+
+ function shoot(t,timeout=false){
+  if(mode!=="run")return;
+  mode="wait";
+  stopLoop();
+
+  const x=position(t);
+  $("beam").style.left=x*100+"%";
+
+  const delta=Math.abs(x-center);
+  $("fire").disabled=true;
+
+  if(!timeout&&t-start<8000&&delta<=width/2){
+   const precision=1-delta/(width/2);
+   const gain=100+Math.round(precision*50);
+   points+=gain;
+   hits++;
+
+   $("points").textContent=points;
+   $("hits").textContent=hits+" ПОПАДАНИЙ";
+   note("Попадание! +"+gain,"#6BFFBC");
+   good();
+
+   const r=$("track").getBoundingClientRect();
+   burst(r.left+x*r.width,r.top+r.height/2,25);
+  }else{
+   note(timeout?"Время вышло":"Промах","#FF4E50");
+   bad();
+  }
+
+  attempt++;
+  later(()=>{
+   if(attempt===5)finish(points);
+   else begin();
+  },750);
+ }
+
+ instant($("fire"),t=>{
+  if(mode==="ready")begin();
+  else shoot(t);
+ });
 }
 
-function schedule(callback, delay) {
-    const task = setTimeout(() => {
-        scheduledTasks.delete(task);
-        callback();
-    }, delay);
+/* 04 — ИСЧЕЗАЮЩИЙ СИЛУЭТ */
 
-    scheduledTasks.add(task);
+function silhouetteGame(){
+ arena(`
+  <div class="row">
+   <span id="round">РАУНД 1 / 3</span>
+   <span class="gold" id="points">0</span>
+  </div>
+  ${barHTML}
+  <canvas id="preview" class="symbol-preview"></canvas>
+  <div class="choices hidden" id="answers"></div>
+  ${noteHTML}${startHTML}
+ `);
 
-    return task;
+ let round=0,total=0,locked=false;
+ let original=[],answerStart=0;
+
+ function makePattern(){
+  const cells=[];
+  for(let i=0;i<49;i++){
+   cells.push(Math.random()<.46);
+  }
+  cells[24]=true;
+  return cells;
+ }
+
+ function drawPattern(canvas,pattern,fade=0,order=null){
+  const c=canvas.getContext("2d");
+  const w=canvas.width;
+  const size=w/7;
+  c.clearRect(0,0,w,w);
+
+  pattern.forEach((on,i)=>{
+   if(!on)return;
+
+   const x=i%7*size;
+   const y=Math.floor(i/7)*size;
+
+   const threshold=order?order[i]:1;
+   if(fade>=threshold)return;
+
+   c.globalAlpha=order?
+    clamp((threshold-fade)*8,0,1):1;
+
+   c.fillStyle="#FFD76A";
+   c.fillRect(x+2,y+2,size-4,size-4);
+  });
+  c.globalAlpha=1;
+ }
+
+ function begin(){
+  round++;
+  $("round").textContent="РАУНД "+round+" / 3";
+  $("preview").classList.remove("hidden");
+  $("answers").classList.add("hidden");
+
+  original=makePattern();
+  const order=Array.from({length:49},()=>rand(.18,1));
+  const canvas=$("preview");
+  canvas.width=280;
+  canvas.height=280;
+
+  note("Запомни исчезающий узор","#FFD700");
+  drawPattern(canvas,original);
+
+  countdown(3000,choices,(left,elapsed)=>{
+   drawPattern(canvas,original,elapsed/3000,order);
+  });
+ }
+
+ function choices(){
+  locked=false;
+  $("preview").classList.add("hidden");
+  const container=$("answers");
+  container.classList.remove("hidden");
+  container.replaceChildren();
+
+  const variants=[original];
+
+  while(variants.length<4){
+   const variant=[...original];
+   const changes=shuffle(
+    Array.from({length:49},(_,i)=>i)
+   ).slice(0,6-round);
+
+   changes.forEach(i=>variant[i]=!variant[i]);
+
+   if(!variants.some(v=>v.join("")===variant.join(""))){
+    variants.push(variant);
+   }
+  }
+
+  const options=shuffle(variants);
+  const correct=options.indexOf(original);
+
+  options.forEach((pattern,index)=>{
+   const b=document.createElement("button");
+   b.className="choice";
+
+   const canvas=document.createElement("canvas");
+   canvas.width=140;
+   canvas.height=140;
+   drawPattern(canvas,pattern);
+
+   b.appendChild(canvas);
+   b.onclick=()=>answer(index,correct);
+   container.appendChild(b);
+  });
+
+  answerStart=now();
+  note("Какой символ был показан?");
+  countdown(6000,()=>answer(-1,correct));
+ }
+
+ function answer(index,correct){
+  if(locked)return;
+  locked=true;
+  stopLoop();
+
+  const elapsed=now()-answerStart;
+  const right=index===correct&&elapsed<6000;
+
+  $("answers").children[correct].style.borderColor="#6BFFBC";
+
+  if(right){
+   const gain=100+Math.round(
+    Math.max(0,6000-elapsed)/120
+   );
+   total+=gain;
+   note("Верно! +"+gain,"#6BFFBC");
+   good();
+  }else{
+   note("Неверно. Оригинал подсвечен.","#FF8B73");
+   bad();
+  }
+
+  $("points").textContent=total+" ОЧКОВ";
+
+  later(()=>{
+   if(round<3)begin();
+   else finish(total);
+  },900);
+ }
+
+ startButton(begin);
 }
 
-function cleanupGame() {
-    cancelAnimationFrame(gameFrame);
+/* 05 И 13 — ЗОЛОТОЙ ОТТЕНОК И ЛИШНИЙ СИМВОЛ */
 
-    for (const task of scheduledTasks) {
-        clearTimeout(task);
-    }
+function speedGrid(symbolMode){
+ const n=symbolMode?6:5;
 
-    scheduledTasks.clear();
+ arena(`
+  <div class="row">
+   <span id="time">15.0 СЕК.</span>
+   <span class="gold" id="points">0 ОЧКОВ</span>
+  </div>
+  ${barHTML}
+  <div class="board" id="board"></div>
+  ${noteHTML}${startHTML}
+ `);
 
-    if ($("exitDialog").open) {
-        $("exitDialog").close();
-    }
+ let target=-1,score=0,active=false,deadline=0;
+ let successes=0,errors=0;
+
+ const symbols=[
+  ["◇","◆"],["☆","★"],["○","◎"],["△","▽"],
+  ["♢","♧"],["✦","✧"],["⊕","⊗"],["□","▣"],
+  ["◁","▷"],["✳","✴"],["◉","◎"],["♤","♧"]
+ ];
+
+ const cells=grid(n,(i,b)=>{
+  if(!active)return;
+  if(now()>=deadline){
+   end();
+   return;
+  }
+
+  if(i===target){
+   successes++;
+   score++;
+   good();
+  }else{
+   errors++;
+   score=Math.max(0,score-1);
+   bad();
+  }
+
+  $("points").textContent=score+" ОЧКОВ";
+  next();
+ });
+
+ function next(){
+  const last=target;
+  do{target=int(0,n*n-1)}while(target===last);
+
+  if(symbolMode){
+   const pair=pick(symbols);
+   const reverse=Math.random()<.5;
+
+   cells.forEach((b,i)=>{
+    b.textContent=pair[(i===target)!==reverse?1:0];
+    b.style.fontSize="clamp(18px,6vw,30px)";
+    b.style.color="#FFD76A";
+   });
+  }else{
+   const hue=int(36,49);
+   const light=int(49,64);
+   const delta=Math.max(5,15-Math.floor(successes/3));
+   const sign=Math.random()<.5?1:-1;
+
+   cells.forEach((b,i)=>{
+    b.style.background=
+     `hsl(${hue},86%,${light+(i===target?delta*sign:0)}%)`;
+    b.style.borderColor="#ffffff15";
+   });
+  }
+
+  note("Верно: "+successes+" • Ошибок: "+errors);
+ }
+
+ function end(){
+  if(!active)return;
+  active=false;
+  stopLoop();
+  finish(score,{
+   description:"Верных ответов: "+successes+
+    ". Ошибок: "+errors+"."
+  });
+ }
+
+ startButton(()=>{
+  active=true;
+  deadline=now()+15000;
+  next();
+  countdown(15000,end,left=>{
+   $("time").textContent=(left/1000).toFixed(1)+" СЕК.";
+  });
+ });
 }
 
-function animateBalance(from, to) {
-    cancelAnimationFrame(balanceFrame);
+/* 06 — БЫСТРЫЙ СЧЁТ */
 
-    if (reduceMotion || from === to) {
-        $("balance").textContent = formatNumber(to);
-        return;
-    }
+function mathGame(){
+ arena(`
+  <div class="row">
+   <span id="time">15.0 СЕК.</span>
+   <span class="gold" id="points">0 ОЧКОВ</span>
+  </div>
+  ${barHTML}
+  <div class="score">?</div>
+  <div class="choices">
+   <button class="choice" id="leftMath">—</button>
+   <button class="choice" id="rightMath">—</button>
+  </div>
+  ${noteHTML}${startHTML}
+ `);
 
-    const start = performance.now();
-    const duration = 850;
+ let active=false,answer=0,score=0,deadline=0;
+ let correct=0,errors=0;
 
-    function frame(now) {
-        const progress = clamp(
-            (now - start) / duration,
-            0,
-            1
-        );
+ function expression(target){
+  const add=Math.random()<.5;
+  const b=int(7,Math.min(39,target-2));
+  const a=add?target-b:target+b;
+  return a+(add?" + ":" − ")+b;
+ }
 
-        const eased = 1 - Math.pow(1 - progress, 3);
+ function question(){
+  const a=int(27,95);
+  const b=a+int(1,12)*(Math.random()<.5?-1:1);
 
-        $("balance").textContent = formatNumber(
-            from + (to - from) * eased
-        );
+  $("leftMath").textContent=expression(a);
+  $("rightMath").textContent=expression(b);
+  answer=a>b?0:1;
 
-        if (progress < 1) {
-            balanceFrame = requestAnimationFrame(frame);
-        }
-    }
+  note("Нажми на больший результат");
+ }
 
-    $("wallet").classList.remove("balance-pop");
-    void $("wallet").offsetWidth;
-    $("wallet").classList.add("balance-pop");
+ function choose(i){
+  if(!active)return;
+  if(now()>=deadline){end();return}
 
-    balanceFrame = requestAnimationFrame(frame);
+  if(i===answer){
+   score++;
+   correct++;
+   good();
+  }else{
+   errors++;
+   score=Math.max(0,score-1);
+   bad();
+  }
+
+  $("points").textContent=score+" ОЧКОВ";
+  question();
+ }
+
+ function end(){
+  if(!active)return;
+  active=false;
+  finish(score,{
+   description:"Решено верно: "+correct+". Ошибок: "+errors+"."
+  });
+ }
+
+ $("leftMath").onclick=()=>choose(0);
+ $("rightMath").onclick=()=>choose(1);
+
+ startButton(()=>{
+  active=true;
+  deadline=now()+15000;
+  question();
+
+  countdown(15000,end,left=>{
+   $("time").textContent=(left/1000).toFixed(1)+" СЕК.";
+  });
+ });
 }
 
-/* ==========================================
-   КОНФЕТТИ И НЕОНОВЫЕ ИСКРЫ
-========================================== */
+/* 07 — ЦЕНТР КРУГА */
 
-const particleCanvas = $("particles");
-const particleContext = particleCanvas.getContext("2d");
+function centerGame(){
+ arena(`
+  <div class="row">
+   <span id="round">ПОПЫТКА 1 / 3</span>
+   <span class="gold" id="accuracy">0%</span>
+  </div>
+  <div class="playfield" id="centerField"></div>
+  ${noteHTML}${startHTML}
+ `);
 
-let particles = [];
-let particleFrame = 0;
-let lastParticleTime = 0;
+ const field=$("centerField");
+ let cx=0,cy=0,radius=0,total=0,attempt=0;
+ let active=false;
 
-function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+ function begin(){
+  field.replaceChildren();
 
-    particleCanvas.width = innerWidth * ratio;
-    particleCanvas.height = innerHeight * ratio;
+  const w=field.clientWidth;
+  const h=field.clientHeight;
 
-    particleContext.setTransform(
-        ratio, 0, 0, ratio, 0, 0
-    );
+  radius=rand(42,Math.min(w,h)*.39);
+  cx=rand(radius+5,w-radius-5);
+  cy=rand(radius+5,h-radius-5);
+
+  const circle=document.createElement("div");
+  circle.className="circle-target";
+
+  Object.assign(circle.style,{
+   width:radius*2+"px",height:radius*2+"px",
+   left:cx-radius+"px",top:cy-radius+"px"
+  });
+
+  field.appendChild(circle);
+
+  $("round").textContent="ПОПЫТКА "+(attempt+1)+" / 3";
+  note("Коснись центра круга");
+  active=true;
+ }
+
+ function dot(x,y,color){
+  const el=document.createElement("div");
+  el.className="dot";
+  el.style.left=x+"px";
+  el.style.top=y+"px";
+  el.style.background=color;
+  el.style.color=color;
+  field.appendChild(el);
+ }
+
+ field.addEventListener("pointerdown",e=>{
+  if(!active||!e.isPrimary)return;
+  active=false;
+
+  const rect=field.getBoundingClientRect();
+  const x=e.clientX-rect.left-field.clientLeft;
+  const y=e.clientY-rect.top-field.clientTop;
+
+  const distance=Math.hypot(x-cx,y-cy);
+  const accuracy=clamp(100*(1-distance/radius),0,100);
+
+  total+=accuracy;
+  attempt++;
+
+  dot(cx,cy,"#FFD700");
+  dot(x,y,"#00F2FE");
+
+  $("accuracy").textContent=(total/attempt).toFixed(1)+"%";
+  note("Точность: "+accuracy.toFixed(1)+"%");
+
+  if(accuracy>=80)good();
+  else bad();
+
+  later(()=>{
+   if(attempt===3)finish(Number((total/3).toFixed(1)));
+   else begin();
+  },1050);
+ });
+
+ startButton(begin);
 }
 
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+/* 08 — СЕЙФ МИЛЛИОНЕРА */
 
-function burst(
-    x = innerWidth / 2,
-    y = innerHeight * .4,
-    amount = 100
-) {
-    if (reduceMotion) return;
+function safeGame(){
+ arena(`
+  <div class="score" id="safeScore">0</div>
+  <div class="kicker">ОТКРЫТЫЕ СОКРОВИЩА</div>
+  <div class="board" id="board"></div>
+  ${noteHTML}
+  <button class="primary" id="bank" disabled>
+   ЗАФИКСИРОВАТЬ ОЧКИ
+  </button>
+ `);
 
-    const colors = [
-        "#00F0FF",
-        "#FF0055",
-        "#FFD700",
-        "#FFFFFF",
-        "#B07AFF"
-    ];
+ const traps=new Set(
+  shuffle(Array.from({length:16},(_,i)=>i)).slice(0,3)
+ );
 
-    for (let i = 0; i < amount; i++) {
-        const angle = random(0, Math.PI * 2);
-        const power = random(2, 9);
+ const opened=new Set();
+ let score=0,locked=false;
 
-        particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * power,
-            vy: Math.sin(angle) * power - 4,
-            size: random(2, 5),
-            color: pick(colors),
-            life: 1,
-            spin: random(-.2, .2),
-            rotation: random(0, 6)
-        });
-    }
+ const cells=grid(4,(i,b)=>{
+  if(locked||opened.has(i))return;
 
-    if (!particleFrame) {
-        lastParticleTime = performance.now();
-        particleFrame = requestAnimationFrame(drawParticles);
-    }
+  opened.add(i);
+
+  if(traps.has(i)){
+   locked=true;
+   b.classList.add("bad");
+   b.textContent="✕";
+   score=0;
+   $("safeScore").textContent="0";
+   $("bank").disabled=true;
+   reveal();
+   note("Ловушка! Счёт обнулён.","#FF4E50");
+   bad();
+   later(()=>finish(0,{
+    description:"Ты открыл ловушку."
+   }),1100);
+   return;
+  }
+
+  score++;
+
+  b.classList.add("lit");
+  b.textContent="◆";
+  $("safeScore").textContent=score;
+  $("bank").disabled=false;
+
+  const safeLeft=13-score;
+  const totalLeft=16-opened.size;
+  note("Осталось сокровищ: "+safeLeft+
+   " • Ловушек: 3 из "+totalLeft);
+
+  good();
+
+  if(score===13)bank();
+ });
+
+ cells.forEach(b=>b.textContent="?");
+
+ function reveal(){
+  traps.forEach(i=>{
+   cells[i].textContent="✕";
+   cells[i].classList.add("bad");
+  });
+ }
+
+ function bank(){
+  if(locked||score===0)return;
+  locked=true;
+  $("bank").disabled=true;
+  reveal();
+  good();
+  note("Зафиксировано: "+score,"#6BFFBC");
+  later(()=>finish(score),850);
+ }
+
+ $("bank").onclick=bank;
+ note("Найди сокровища и вовремя остановись");
 }
 
-function drawParticles(now) {
-    const dt = Math.min(
-        (now - lastParticleTime) / 16.67,
-        2
-    );
+/* 09 — ПОЙМАЙ РИТМ */
 
-    lastParticleTime = now;
+function rhythmGame(){
+ arena(`
+  <div class="crystal" id="crystal"><span>◆</span></div>
+  <div class="score" id="rhythmCount">0 / 5</div>
+  ${noteHTML}
+  <button class="primary action" id="rhythmButton">
+   ПОСЛУШАТЬ
+  </button>
+ `);
 
-    particleContext.clearRect(
-        0, 0, innerWidth, innerHeight
-    );
+ const intervals=Array.from(
+  {length:4},()=>pick([300,420,550,690,820])
+ );
 
-    for (const p of particles) {
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vy += .17 * dt;
-        p.life -= .012 * dt;
-        p.rotation += p.spin * dt;
+ let mode="ready",times=[],actual=[];
+ let deadline=0;
 
-        particleContext.save();
-        particleContext.translate(p.x, p.y);
-        particleContext.rotate(p.rotation);
-        particleContext.globalAlpha = Math.max(0, p.life);
-        particleContext.fillStyle = p.color;
+ function pulse(){
+  $("crystal").classList.add("active");
+  tone(940,.13,.055,1200);
+  vibrate("light");
+  later(()=>$("crystal").classList.remove("active"),140);
+ }
 
-        particleContext.fillRect(
-            -p.size / 2,
-            -p.size,
-            p.size,
-            p.size * 2
-        );
+ function demonstrate(i){
+  if(i>=5){
+   later(()=>{
+    mode="input";
+    $("rhythmButton").disabled=false;
+    $("rhythmButton").textContent="ТАП";
+    $("rhythmCount").textContent="0 / 5";
+    note("Повтори ритм пятью нажатиями");
 
-        particleContext.restore();
-    }
+    deadline=now()+10000;
+    later(()=>{
+     if(mode==="input"){
+      mode="done";
+      finish(0,{description:"Время для повтора истекло."});
+     }
+    },10000);
+   },850);
+   return;
+  }
 
-    particles = particles.filter(p =>
-        p.life > 0 && p.y < innerHeight + 40
-    );
+  pulse();
+  actual.push(now());
+  $("rhythmCount").textContent=(i+1)+" / 5";
 
-    if (particles.length) {
-        particleFrame = requestAnimationFrame(drawParticles);
-    } else {
-        particleFrame = 0;
-        particleContext.clearRect(
-            0, 0, innerWidth, innerHeight
-        );
-    }
+  later(()=>demonstrate(i+1),intervals[i]||180);
+ }
+
+ instant($("rhythmButton"),t=>{
+  if(mode==="ready"){
+   mode="demo";
+   $("rhythmButton").disabled=true;
+   note("Смотри и слушай ритм","#FFD700");
+   later(()=>demonstrate(0),500);
+   return;
+  }
+
+  if(mode!=="input"||t>=deadline)return;
+
+  times.push(t);
+  pulse();
+  $("rhythmCount").textContent=times.length+" / 5";
+
+  if(times.length===5){
+   mode="done";
+   $("rhythmButton").disabled=true;
+
+   let error=0;
+   for(let i=1;i<5;i++){
+    const expected=actual[i]-actual[i-1];
+    const received=times[i]-times[i-1];
+    error+=Math.abs(received-expected)/expected;
+   }
+
+   const accuracy=clamp(100-error/4*100,0,100);
+
+   note("Точность ритма: "+accuracy.toFixed(1)+"%");
+   later(()=>finish(Number(accuracy.toFixed(1))),650);
+  }
+ });
 }
 
-/* ==========================================
-   ГЛАВНОЕ МЕНЮ
-========================================== */
+/* 10 — СОРТИРОВКА ПОТОКОВ */
 
-function getRank() {
-    if (data.rating >= 1800) return "LEGEND";
-    if (data.rating >= 1500) return "ELITE";
-    if (data.rating >= 1250) return "PRO";
-    if (data.rating >= 1100) return "DRIVER";
+function sortGame(){
+ arena(`
+  <div class="row">
+   <span id="time">15.0 СЕК.</span>
+   <span id="points" class="gold">0 ОЧКОВ</span>
+  </div>
+  ${barHTML}
+  <div class="playfield" style="height:230px" id="sortField">
+   <div class="falling hidden" id="item">◆</div>
+  </div>
+  <div class="choices">
+   <button class="choice gold" id="sortLeft">← ▰</button>
+   <button class="choice coral" id="sortRight">◆ →</button>
+  </div>
+  ${noteHTML}${startHTML}
+ `);
 
-    return "ROOKIE";
+ let active=false,kind=0,score=0,start=0,born=0;
+ let swipeX=null,swipeY=null,correct=0,errors=0;
+ const field=$("sortField");
+
+ function spawn(){
+  kind=int(0,1);
+  born=now();
+
+  const item=$("item");
+  item.className="falling"+(kind?" red":"");
+  item.textContent=kind?"◆":"▰";
+  item.style.top="0px";
+ }
+
+ function sort(side){
+  if(!active)return;
+
+  if(now()-start>=15000){
+   end();
+   return;
+  }
+
+  if(side===kind){
+   correct++;
+   score++;
+   good();
+  }else{
+   errors++;
+   score=Math.max(0,score-1);
+   bad();
+  }
+
+  $("points").textContent=score+" ОЧКОВ";
+  spawn();
+ }
+
+ function end(){
+  if(!active)return;
+  active=false;
+  stopLoop();
+
+  finish(score,{
+   description:"Отсортировано: "+correct+
+    ". Ошибок и пропусков: "+errors+"."
+  });
+ }
+
+ $("sortLeft").onclick=()=>sort(0);
+ $("sortRight").onclick=()=>sort(1);
+
+ field.addEventListener("pointerdown",e=>{
+  if(!active||!e.isPrimary)return;
+  swipeX=e.clientX;
+  swipeY=e.clientY;
+  field.setPointerCapture(e.pointerId);
+ });
+
+ field.addEventListener("pointerup",e=>{
+  if(swipeX===null)return;
+
+  const dx=e.clientX-swipeX;
+  const dy=e.clientY-swipeY;
+  swipeX=null;
+
+  if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy)){
+   sort(dx>0?1:0);
+  }
+ });
+
+ field.addEventListener("pointercancel",()=>swipeX=null);
+
+ startButton(()=>{
+  active=true;
+  start=now();
+
+  note("Золото — влево. Камни — вправо.");
+  spawn();
+
+  loop(t=>{
+   const elapsed=t-start;
+
+   if(elapsed>=15000){
+    end();
+    return false;
+   }
+
+   const left=15000-elapsed;
+   progress(left/15000);
+
+   $("time").textContent=(left/1000).toFixed(1)+" СЕК.";
+
+   const duration=1350-elapsed/15000*640;
+   const p=Math.max(0,(t-born)/duration);
+
+   if(p>=1){
+    sort(-1);
+   }else{
+    $("item").style.top=p*(field.clientHeight-50)+"px";
+   }
+  });
+ });
 }
 
-function updateProfile() {
-    $("profileName").textContent = playerName;
-    $("profileRank").textContent = getRank();
+/* 11 — РЕАКЦИЯ ВСПЫШКИ */
 
-    $("statGames").textContent = formatNumber(data.games);
+function flashGame(){
+ arena(`
+  <button class="flash" id="flash">
+   НАЖМИ ДЛЯ СТАРТА
+  </button>
+  ${noteHTML}
+ `);
 
-    $("statWinrate").textContent =
-        (data.games
-            ? Math.round(data.wins / data.games * 100)
-            : 0) + "%";
+ let phase="ready",started=0;
 
-    $("statStreak").textContent = data.streak;
-}
+ note("Не нажимай раньше золотой вспышки");
 
-function renderMenu() {
-    cancelAnimationFrame(balanceFrame);
+ instant($("flash"),t=>{
+  if(phase==="ready"){
+   phase="waiting";
 
-    $("balance").textContent = formatNumber(data.balance);
+   $("flash").textContent="ЖДИ…";
+   note("Вспышка появится через 1–4 секунды");
 
-    updateProfile();
+   later(()=>{
+    if(phase!=="waiting")return;
 
-    if (selectedBet > data.balance) {
-        selectedBet =
-            [...BETS].reverse().find(b => b <= data.balance)
-            || 50;
-    }
+    frameId=requestAnimationFrame(()=>{
+     if(phase!=="waiting")return;
 
-    document.querySelectorAll("[data-game]").forEach(button => {
-        const selected = button.dataset.game === selectedGame;
+     phase="go";
+     $("flash").classList.add("go");
+     $("flash").textContent="НАЖМИ!";
+     started=now();
 
-        button.classList.toggle("selected", selected);
-        button.setAttribute("aria-pressed", String(selected));
+     later(()=>{
+      if(phase==="go"){
+       phase="done";
+       finish(5000,{
+        lose:true,description:"Время реакции истекло."
+       });
+      }
+     },5000);
     });
+   },rand(1000,4000));
 
-    document.querySelectorAll("[data-diff]").forEach(button => {
-        const selected =
-            Number(button.dataset.diff) === difficulty;
+  }else if(phase==="waiting"){
+   phase="done";
+   bad();
 
-        button.classList.toggle("selected", selected);
-        button.setAttribute("aria-pressed", String(selected));
-    });
+   finish(0,{
+    lose:true,label:"ФАЛЬСТАРТ",
+    description:"Ты нажал до появления вспышки."
+   });
 
-    document.querySelectorAll("[data-bet]").forEach(button => {
-        const bet = Number(button.dataset.bet);
+  }else if(phase==="go"){
+   phase="done";
 
-        button.disabled = bet > data.balance;
+   const ms=Math.max(1,Math.round(t-started));
+   $("flash").textContent=ms+" МС";
+   good();
 
-        button.classList.toggle(
-            "selected",
-            bet === selectedBet && !button.disabled
-        );
-    });
-
-    $("difficultyHint").textContent = [
-        "Разминка",
-        "Серьёзный вызов",
-        "На пределе"
-    ][difficulty];
-
-    const canPlay = data.balance >= selectedBet;
-
-    $("possibleWin").textContent = canPlay
-        ? Math.round(selectedBet * 1.8) + " CR"
-        : "—";
-
-    $("playButton").disabled = !canPlay;
-
-    $("playButton").textContent = canPlay
-        ? "НАЙТИ СОПЕРНИКА →"
-        : "НЕДОСТАТОЧНО КРЕДИТОВ";
-
-    $("refillButton").classList.toggle(
-        "hidden",
-        data.balance >= 50
-    );
-
-    $("storageWarning").classList.toggle(
-        "hidden",
-        storageAvailable
-    );
+   later(()=>finish(ms),600);
+  }
+ });
 }
 
-function buttonFeedback() {
-    initAudio();
-    sfx.click();
-    haptic("light");
+/* 12 — БАШНЯ БАЛАНСА */
+
+function towerGame(){
+ arena(`
+  <div class="row">
+   <span id="attempt">ПОПЫТКА 1 / 10</span>
+   <span class="gold" id="height">0 ЭТАЖЕЙ</span>
+  </div>
+  <div class="playfield" style="height:330px">
+   <canvas id="tower"></canvas>
+  </div>
+  ${noteHTML}
+  <button class="primary action" id="drop">НАЧАТЬ</button>
+ `);
+
+ const width=320,height=330;
+ const c=canvasArea("tower",width,height);
+
+ let blocks=[{x: eighty(),w:160}];
+ let attempts=0,mode="ready",start=0;
+ let falling=null;
+
+ function eighty(){return 80}
+
+ function drawBlock(x,y,w,h){
+  if(w<=0)return;
+
+  const gradient=c.createLinearGradient(x,y,x+w,y+h);
+  gradient.addColorStop(0,"#fff0a8");
+  gradient.addColorStop(.45,"#ffd34d");
+  gradient.addColorStop(1,"#bc7112");
+
+  c.fillStyle=gradient;
+  c.fillRect(x,y,w,h);
+  c.fillStyle="#fff5c766";
+  c.fillRect(x,y,w,3);
+  c.strokeStyle="#fff0ba60";
+  c.strokeRect(x+.5,y+.5,Math.max(0,w-1),h-1);
+ }
+
+ function movingX(t){
+  const top=blocks[blocks.length-1];
+  const phase=(t-start)/1000*(2.15+attempts*.14);
+
+  const range=(width-top.w)/2-4;
+  return (width-top.w)/2+Math.sin(phase)*range;
+ }
+
+ function draw(t){
+  c.clearRect(0,0,width,height);
+
+  c.fillStyle="#ffffff09";
+  for(let x=0;x<=width;x+=20)c.fillRect(x,0,1,height);
+  for(let y=0;y<=height;y+=20)c.fillRect(0,y,width,1);
+
+  blocks.forEach((b,i)=>{
+   drawBlock(b.x,302-i*22,b.w,20);
+  });
+
+  const top=blocks[blocks.length-1];
+
+  if(mode==="moving"){
+   const x=movingX(t);
+   c.strokeStyle="#ffdc8360";
+   c.beginPath();
+   c.moveTo(width/2,0);
+   c.lineTo(x+top.w/2,34);
+   c.stroke();
+   drawBlock(x,34,top.w,20);
+  }else if(mode==="falling"){
+   const p=clamp((t-falling.time)/270,0,1);
+   const targetY=302-blocks.length*22;
+   drawBlock(falling.x,34+(targetY-34)*p*p,top.w,20);
+   if(p>=1)land();
+  }
+ }
+
+ function begin(){
+  mode="moving";
+  start=now()+rand(-1800,-100);
+  $("drop").disabled=false;
+  $("drop").textContent="СБРОСИТЬ";
+  $("attempt").textContent="ПОПЫТКА "+(attempts+1)+" / 10";
+  note("Совмести блок с предыдущим");
+ }
+
+ function land(){
+  if(mode!=="falling")return;
+  mode="wait";
+
+  const top=blocks[blocks.length-1];
+  const left=Math.max(top.x,falling.x);
+  const right=Math.min(top.x+top.w,falling.x+top.w);
+  const overlap=right-left;
+
+  attempts++;
+
+  if(overlap>=5){
+   blocks.push({x:left,w:overlap});
+   $("height").textContent=(blocks.length-1)+" ЭТАЖЕЙ";
+   note("Новый этаж!","#6BFFBC");
+   good();
+  }else{
+   note("Блок упал мимо","#FF4E50");
+   bad();
+  }
+
+  later(()=>{
+   if(attempts===10){
+    finish(blocks.length-1);
+   }else{
+    begin();
+   }
+  },450);
+ }
+
+ instant($("drop"),t=>{
+  if(mode==="ready"){
+   begin();
+   loop(draw);
+  }else if(mode==="moving"){
+   falling={x:movingX(t),time:t};
+   mode="falling";
+   $("drop").disabled=true;
+   vibrate("medium");
+  }
+ });
+
+ draw(now());
 }
 
-$("games").addEventListener("click", event => {
-    const button = event.target.closest("[data-game]");
+/* 14 — КОД ДОСТУПА */
 
-    if (!button) return;
+function codeGame(){
+ arena(`
+  <div class="row">
+   <span id="round">РАУНД 1 / 3</span>
+   <span class="gold" id="points">0 ОЧКОВ</span>
+  </div>
+  ${barHTML}
+  <div class="code" id="code">••••••</div>
+  <div class="keypad" id="keypad"></div>
+  ${noteHTML}${startHTML}
+ `);
 
-    selectedGame = button.dataset.game;
-    buttonFeedback();
-    renderMenu();
-});
+ let round=0,mode="ready",secret="",input="";
+ let total=0,start=0;
 
-$("difficulty").addEventListener("click", event => {
-    const button = event.target.closest("[data-diff]");
+ const keys=["1","2","3","4","5","6","7","8","9","⌫","0","✓"];
 
-    if (!button) return;
+ $("keypad").innerHTML=keys.map(k=>
+  `<button class="key" data-key="${k}">${k}</button>`
+ ).join("");
 
-    difficulty = Number(button.dataset.diff);
+ function begin(){
+  round++;
+  mode="preview";
+  input="";
+  secret=String(int(0,999999)).padStart(6,"0");
 
-    buttonFeedback();
-    renderMenu();
-});
+  $("round").textContent="РАУНД "+round+" / 3";
+  $("code").textContent=secret;
+  $("code").style.color="#FFD700";
 
-$("bets").addEventListener("click", event => {
-    const button = event.target.closest("[data-bet]");
+  note("Запомни код","#FFD700");
+  tone(500,.15,.04,1100);
 
-    if (!button || button.disabled) return;
+  countdown([2000,1600,1200][round-1],()=>{
+   mode="input";
+   $("code").textContent="••••••";
+   $("code").style.color="#00F2FE";
+   note("Введи 6 цифр и нажми ✓");
+   start=now();
 
-    selectedBet = Number(button.dataset.bet);
+   countdown(10000,()=>submit(true));
+  });
+ }
 
-    buttonFeedback();
-    renderMenu();
-});
+ function submit(timeout=false){
+  if(mode!=="input")return;
+  mode="wait";
+  stopLoop();
 
-$("refillButton").addEventListener("click", () => {
-    if (data.balance >= 50) return;
+  let correct=0;
+  for(let i=0;i<6;i++){
+   if(input[i]===secret[i])correct++;
+  }
 
-    const oldBalance = data.balance;
+  const elapsed=Math.min(10000,now()-start);
+  const bonus=correct===6&&!timeout?
+   Math.round(Math.max(0,10000-elapsed)/100):0;
 
-    data.balance += 1000;
+  const gain=correct*100+bonus;
+  total+=gain;
 
-    saveData();
-    renderMenu();
-    animateBalance(oldBalance, data.balance);
+  $("points").textContent=total+" ОЧКОВ";
+  $("code").textContent=secret;
 
-    sfx.victory();
-    haptic("success");
-    burst();
+  if(correct===6){
+   good();
+   $("code").style.color="#6BFFBC";
+  }else{
+   bad();
+   $("code").style.color="#FF8B73";
+  }
 
-    toast("Получено 1 000 игровых кредитов");
-});
+  note("Совпало: "+correct+" / 6 • +"+gain);
 
-function goMenu() {
-    cleanupGame();
-    currentMatch = null;
+  later(()=>{
+   if(round<3)begin();
+   else finish(total);
+  },1250);
+ }
 
-    renderMenu();
-    showScreen("menu");
+ function enter(key){
+  if(mode!=="input")return;
+  if(now()-start>=10000){
+   submit(true);
+   return;
+  }
+
+  if(key==="⌫"){
+   input=input.slice(0,-1);
+  }else if(key==="✓"){
+   if(input.length===6)submit();
+   else note("Введи все шесть цифр");
+   return;
+  }else if(input.length<6){
+   input+=key;
+  }
+
+  $("code").textContent=input+"•".repeat(6-input.length);
+  click();
+ }
+
+ $("keypad").onclick=e=>{
+  const b=e.target.closest("[data-key]");
+  if(b)enter(b.dataset.key);
+ };
+
+ startButton(begin);
 }
 
-/* ==========================================
-   ИНТЕЛЛЕКТ СОПЕРНИКОВ
-========================================== */
+/* 15 — ИДЕАЛЬНЫЙ УГОЛ */
 
-function makeBot(level) {
-    const ratings = [
-        [800, 1090],
-        [1150, 1550],
-        [1650, 2200]
-    ];
+function angleGame(){
+ arena(`
+  <div class="row">
+   <span id="round">ПОПЫТКА 1 / 3</span>
+   <span class="gold" id="angleScore">—</span>
+  </div>
+  <div class="score" id="goal">45°</div>
+  <div class="playfield" style="height:auto;aspect-ratio:1">
+   <canvas id="angleCanvas"></canvas>
+  </div>
+  ${noteHTML}${startHTML}
+ `);
 
-    return {
-        name: pick(BOT_NAMES),
-        rating: randomInt(...ratings[level]),
-        skill: random(.92, 1.08)
-    };
+ const canvas=$("angleCanvas");
+ const c=canvasArea("angleCanvas",320,320);
+
+ let target=45,angle=0,attempt=0,total=0;
+ let active=false,dragging=false,pointer=null;
+
+ function ray(deg,color,width){
+  const a=deg*Math.PI/180;
+  c.strokeStyle=color;
+  c.lineWidth=width;
+  c.lineCap="round";
+  c.beginPath();
+  c.moveTo(160,160);
+  c.lineTo(160+124*Math.cos(a),160-124*Math.sin(a));
+  c.stroke();
+ }
+
+ function draw(reveal=false){
+  c.clearRect(0,0,320,320);
+  c.strokeStyle="#ffdd8045";
+  c.lineWidth=2;
+  c.beginPath();
+  c.arc(160,160,128,0,Math.PI*2);
+  c.stroke();
+
+  c.fillStyle="#c3b7d2";
+  c.font="12px Arial";
+  c.textAlign="center";
+  c.textBaseline="middle";
+
+  c.fillText("0°",305,160);
+  c.fillText("90°",160,15);
+  c.fillText("180°",17,160);
+  c.fillText("270°",160,305);
+
+  for(let i=0;i<4;i++){
+   const a=i*Math.PI/2;
+   c.strokeStyle="#ffdc8390";
+   c.beginPath();
+   c.moveTo(160+119*Math.cos(a),160+119*Math.sin(a));
+   c.lineTo(160+127*Math.cos(a),160+127*Math.sin(a));
+   c.stroke();
+  }
+
+  ray(0,"#ffffff42",2);
+  ray(angle,"#FFD700",4);
+
+  if(reveal)ray(target,"#00F2FE",3);
+
+  c.fillStyle="#fff2c3";
+  c.beginPath();
+  c.arc(160,160,6,0,Math.PI*2);
+  c.fill();
+ }
+
+ function begin(){
+  active=true;
+  dragging=false;
+  angle=0;
+  target=pick([
+   25,35,45,55,65,75,105,120,135,145,155,
+   195,215,230,245,285,310,325,340
+  ]);
+
+  $("goal").textContent=target+"°";
+  $("round").textContent="ПОПЫТКА "+(attempt+1)+" / 3";
+
+  note("Поверни золотой луч и отпусти");
+  draw();
+ }
+
+ function update(e){
+  const rect=canvas.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width*320-160;
+  const y=160-(e.clientY-rect.top)/rect.height*320;
+
+  if(Math.hypot(x,y)<8)return;
+
+  angle=(Math.atan2(y,x)*180/Math.PI+360)%360;
+  draw();
+ }
+
+ canvas.addEventListener("pointerdown",e=>{
+  if(!active||!e.isPrimary)return;
+  e.preventDefault();
+  dragging=true;
+  pointer=e.pointerId;
+  canvas.setPointerCapture(pointer);
+  update(e);
+ });
+
+ canvas.addEventListener("pointermove",e=>{
+  if(dragging&&e.pointerId===pointer)update(e);
+ });
+
+ canvas.addEventListener("pointercancel",()=>{
+  dragging=false;
+ });
+
+ canvas.addEventListener("pointerup",e=>{
+  if(!active||!dragging||e.pointerId!==pointer)return;
+
+  update(e);
+  dragging=false;
+  active=false;
+
+  const difference=Math.abs(target-angle);
+  const error=Math.min(difference,360-difference);
+
+  total+=error;
+  attempt++;
+
+  draw(true);
+
+  $("angleScore").textContent=
+   "Ошибка: "+(total/attempt).toFixed(1)+"°";
+
+  note("Твой угол "+angle.toFixed(1)+
+   "° • Ошибка "+error.toFixed(1)+"°");
+
+  if(error<10)good();
+  else bad();
+
+  later(()=>{
+   if(attempt===3){
+    finish(Number((total/3).toFixed(1)));
+   }else{
+    begin();
+   }
+  },1300);
+ });
+
+ draw();
+ startButton(begin);
 }
 
-function generateBotResult(game, level, bot) {
+/* ФИНАЛ МАТЧА */
 
-    if (game === "timer") {
-        const limits = [
-            [.12, .68],
-            [.04, .29],
-            [.01, .12]
-        ];
-
-        const [min, max] = limits[level];
-
-        const error = (
-            min +
-            (max - min) *
-            (Math.random() + Math.random()) / 2
-        ) / bot.skill;
-
-        const sign = Math.random() < .5 ? -1 : 1;
-
-        const centiseconds = Math.round(
-            (5 + error * sign) * 100
-        );
-
-        return {
-            value: centiseconds,
-            score: Math.abs(500 - centiseconds)
-        };
-    }
-
-    if (game === "memory") {
-        let score = 0;
-        let totalCorrect = 0;
-
-        const accuracy = [
-            .64,
-            .84,
-            .96
-        ][level];
-
-        const times = [
-            [3500, 7300],
-            [2100, 4700],
-            [950, 2800]
-        ];
-
-        for (let round = 0; round < 3; round++) {
-            const count = 4 + round;
-            let correct = 0;
-
-            for (let i = 0; i < count; i++) {
-                if (
-                    Math.random() <
-                    Math.min(.995, accuracy * bot.skill)
-                ) {
-                    correct++;
-                }
-            }
-
-            const elapsed =
-                random(...times[level]) / bot.skill;
-
-            const bonus = Math.round(
-                Math.max(0, 10000 - elapsed) / 100
-                * correct / count
-            );
-
-            score += correct * 100 + bonus;
-            totalCorrect += correct;
-        }
-
-        return {
-            value: score,
-            score,
-            correct: totalCorrect
-        };
-    }
-
-    if (game === "sniper") {
-        let score = 0;
-        let hits = 0;
-
-        const chance = [.49, .74, .93][level];
-
-        for (let i = 0; i < 5; i++) {
-            const hitChance = clamp(
-                chance * bot.skill - hits * .035,
-                .1,
-                .99
-            );
-
-            if (Math.random() < hitChance) {
-                hits++;
-
-                const precision = [
-                    random(0, .85),
-                    random(.2, .95),
-                    random(.55, 1)
-                ][level];
-
-                score += 100 + Math.round(precision * 50);
-            }
-        }
-
-        return {
-            value: score,
-            score,
-            hits
-        };
-    }
+function formatScore(id,value){
+ if(id===0)return (value/100).toFixed(2)+" с";
+ if(id===6||id===8)return value.toFixed(1)+"%";
+ if(id===10)return value+" мс";
+ if(id===14)return value.toFixed(1)+"°";
+ return String(value);
 }
 
-/* ==========================================
-   ПОИСК СОПЕРНИКА
-========================================== */
-
-function startMatch(rematch = false) {
-    if (currentScreen !== "menu" &&
-        currentScreen !== "result") {
-        return;
-    }
-
-    if (rematch && previousMatch) {
-        selectedGame = previousMatch.game;
-        selectedBet = previousMatch.bet;
-        difficulty = previousMatch.difficulty;
-    }
-
-    if (data.balance < selectedBet) {
-        toast("Недостаточно кредитов для матча");
-        return;
-    }
-
-    initAudio();
-    cleanupGame();
-
-    const bot = rematch && previousMatch
-        ? { ...previousMatch.bot }
-        : makeBot(difficulty);
-
-    currentMatch = {
-        game: selectedGame,
-        bet: selectedBet,
-        difficulty,
-        bot,
-        botResult: generateBotResult(
-            selectedGame,
-            difficulty,
-            bot
-        ),
-        finished: false
-    };
-
-    const oldBalance = data.balance;
-
-    data.balance -= selectedBet;
-    data.pending = true;
-
-    saveData();
-
-    animateBalance(oldBalance, data.balance);
-
-    $("searchMode").textContent =
-        GAME_NAMES[selectedGame].toUpperCase();
-
-    $("searchTitle").textContent = rematch
-        ? "ПОДГОТОВКА РЕВАНША"
-        : "ПОИСК СОПЕРНИКА";
-
-    $("searchDescription").textContent =
-        "Сложность: " + DIFFICULTIES[difficulty];
-
-    $("searchPlayer").textContent = "SCANNING...";
-    $("searchRating").textContent = "Подбор бота";
-    $("searchProgress").style.width = "0%";
-
-    showScreen("search");
-
-    sfx.search();
-    haptic("medium");
-
-    const started = performance.now();
-
-    let previousStep = -1;
-
-    function scan(now) {
-        const elapsed = now - started;
-        const progress = Math.min(elapsed / 1500, 1);
-
-        $("searchProgress").style.width =
-            progress * 100 + "%";
-
-        const step = Math.floor(elapsed / 100);
-
-        if (step !== previousStep && progress < 1) {
-            previousStep = step;
-
-            $("searchPlayer").textContent =
-                rematch ? bot.name : pick(BOT_NAMES);
-
-            $("searchRating").textContent =
-                "Рейтинг: " + randomInt(800, 2200);
-
-            if (step % 4 === 0) {
-                sfx.tick(step / 3);
-            }
-        }
-
-        if (progress < 1) {
-            gameFrame = requestAnimationFrame(scan);
-        } else {
-            $("searchTitle").textContent =
-                "СОПЕРНИК НАЙДЕН";
-
-            $("searchPlayer").textContent = bot.name;
-
-            $("searchRating").textContent =
-                "БОТ • Рейтинг " + bot.rating;
-
-            sfx.found();
-            haptic("success");
-
-            schedule(launchGame, 700);
-        }
-    }
-
-    gameFrame = requestAnimationFrame(scan);
+function scoreLabel(id){
+ if(id===0)return "ОТКЛОНЕНИЕ";
+ if(id===6||id===8)return "ТОЧНОСТЬ";
+ if(id===7)return "СОКРОВИЩА";
+ if(id===10)return "РЕАКЦИЯ";
+ if(id===11)return "ЭТАЖИ";
+ if(id===14)return "СРЕДНЯЯ ОШИБКА";
+ return "ОЧКИ";
 }
 
-$("playButton").addEventListener("click", () => {
-    startMatch(false);
-});
+function finish(score,options={}){
+ if(!match||match.done)return;
 
-$("rematchButton").addEventListener("click", () => {
-    startMatch(true);
-});
+ const m=match;
+ m.done=true;
+ clearGame();
 
-$("menuButton").addEventListener("click", () => {
-    buttonFeedback();
-    goMenu();
-});
+ const bot=m.botScore;
+ const lowerBetter=[0,10,14].includes(m.id);
 
-/* ==========================================
-   ЗАПУСК ДИСЦИПЛИНЫ
-========================================== */
+ let outcome;
 
-function launchGame() {
-    const match = currentMatch;
+ if(options.lose){
+  outcome="lose";
+ }else if(score===bot){
+  outcome="draw";
+ }else if(lowerBetter){
+  outcome=score<bot?"win":"lose";
+ }else{
+  outcome=score>bot?"win":"lose";
+ }
 
-    if (!match || match.finished) return;
+ const win=outcome==="win";
+ const draw=outcome==="draw";
 
-    $("matchName").textContent = playerName;
-    $("playerRating").textContent = data.rating;
-    $("botName").textContent = match.bot.name;
-    $("botRating").textContent = match.bot.rating;
+ const payout=win?Math.round(m.bet*1.85):draw?m.bet:0;
+ const old=data.balance;
 
-    $("matchBet").textContent =
-        "Ставка: " + match.bet + " CR • " +
-        DIFFICULTIES[match.difficulty];
+ data.balance+=payout;
+ data.pending=false;
+ data.games++;
 
-    showScreen("game");
+ if(win){
+  data.wins++;
+  data.streak++;
+ }else if(!draw){
+  data.streak=0;
+ }
 
-    if (match.game === "timer") {
-        setupTimer();
-    }
+ save();
 
-    if (match.game === "memory") {
-        setupMemory();
-    }
+ previous={
+  id:m.id,
+  league:m.league,
+  bet:m.bet,
+  bot:{...m.bot}
+ };
 
-    if (match.game === "sniper") {
-        setupSniper();
-    }
+ const color=win?"#FFD700":draw?"#00F2FE":"#FF8B73";
+
+ $("resultIcon").textContent=win?"♛":draw?"◇":"×";
+ $("resultIcon").style.color=color;
+
+ $("resultTitle").textContent=win?
+  "Победа!":draw?"Ничья":"Поражение";
+
+ $("resultTitle").style.color=color;
+
+ $("resultGame").textContent=
+  games[m.id].name+" • "+leagues[m.league];
+
+ $("finalPlayer").textContent=username;
+ $("finalBot").textContent=m.bot.name+" • БОТ";
+
+ $("finalScore").textContent=
+  options.label||formatScore(m.id,score);
+
+ $("finalBotScore").textContent=formatScore(m.id,bot);
+
+ $("finalDetail").textContent=scoreLabel(m.id);
+ $("finalBotDetail").textContent=scoreLabel(m.id);
+
+ const gap=Math.abs(score-bot);
+
+ let description=lowerBetter?
+  "Разница: "+formatScore(m.id,gap):
+  "Разница результатов: "+formatScore(m.id,gap);
+
+ if(options.description){
+  description=options.description+
+   (options.lose?"":" "+description);
+ }
+
+ $("resultDescription").textContent=description;
+
+ $("rewardLabel").textContent=win?
+  "НАЧИСЛЕНО ×1.85":draw?
+  "ВОЗВРАТ СТАВКИ":"ПОТЕРЯНО";
+
+ $("rewardAmount").textContent=
+  win||draw?"+"+money(payout):"−"+money(m.bet);
+
+ $("rewardAmount").style.color=color;
+
+ $("rewardNote").textContent=win?
+  "Чистая прибыль: +"+money(payout-m.bet)+
+  " • Серия: "+data.streak:
+  draw?"Баланс не изменился":
+  "Баланс: "+money(data.balance);
+
+ $("rematch").disabled=data.balance<m.bet;
+ $("rematch").textContent=data.balance>=m.bet?
+  "РЕВАНШ • "+money(m.bet):"НЕДОСТАТОЧНО СРЕДСТВ";
+
+ stats();
+ show("result");
+ animateMoney(old,data.balance);
+
+ if(win){
+  victory();
+  vibrate("success");
+  burst(W/2,H*.28,125);
+
+  later(()=>burst(W*.18,H*.39,75),230);
+  later(()=>burst(W*.82,H*.32,75),440);
+  later(()=>burst(W*.5,H*.5,70),700);
+
+ }else if(draw){
+  tone(650,.2,.04,1050);
+  vibrate("medium");
+ }else{
+  tone(300,.35,.06,75,0,"triangle");
+  vibrate("error");
+  shake();
+ }
 }
 
-/*
-Нажатие фиксируется в самом начале касания.
-Это убирает задержку, важную для игр на реакцию.
-*/
+/* ВЫХОД ИЗ МАТЧА */
 
-function bindInstantButton(button, callback) {
-    button.addEventListener("pointerdown", event => {
-        if (
-            !event.isPrimary ||
-            event.button !== 0 ||
-            button.disabled
-        ) {
-            return;
-        }
-
-        event.preventDefault();
-
-        initAudio();
-
-        callback(performance.now());
-    });
-
-    button.addEventListener("click", event => {
-        if (event.detail === 0 && !button.disabled) {
-            initAudio();
-            callback(performance.now());
-        }
-    });
+function askExit(){
+ if(screen!=="game"||!match||match.done)return;
+ if(!$("exitDialog").open)$("exitDialog").showModal();
 }
 
-/* ==========================================
-   ИГРА 1 — СЛЕПОЙ СЕКУНДОМЕР
-========================================== */
-
-function setupTimer() {
-    const match = currentMatch;
-
-    $("gameArea").innerHTML = `
-        <div class="game-label">01 / TIME CONTROL</div>
-
-        <h2>СЛЕПОЙ СЕКУНДОМЕР</h2>
-
-        <p class="subtitle">
-            Останови время точно на
-            <b class="cyan">5.00 сек.</b><br>
-            Через 2 секунды цифры исчезнут.
-        </p>
-
-        <div class="timer-ring" id="timerRing">
-
-            <div class="timer-value" id="timerValue">
-                0.00
-            </div>
-
-            <div class="timer-mask hidden" id="timerMask">
-                •••
-            </div>
-
-        </div>
-
-        <div class="game-hint" id="timerHint">
-            Доверься внутреннему чувству времени
-        </div>
-
-        <button class="primary game-action" id="timerButton">
-            СТАРТ
-        </button>
-    `;
-
-    const button = $("timerButton");
-
-    let running = false;
-    let finished = false;
-    let startTime = 0;
-    let blind = false;
-    let previousTick = -1;
-
-    function update(now) {
-        if (!running || finished || match.finished) return;
-
-        const seconds = Math.max(
-            0,
-            (now - startTime) / 1000
-        );
-
-        if (seconds >= 10) {
-            stopTimer(startTime + 10000);
-            return;
-        }
-
-        if (seconds < 2) {
-            $("timerValue").textContent = fixed(seconds);
-
-            const tick = Math.floor(seconds * 4);
-
-            if (tick !== previousTick) {
-                previousTick = tick;
-                sfx.tick(tick);
-            }
-        } else if (!blind) {
-            blind = true;
-
-            $("timerRing").classList.add("blind");
-
-            $("timerMask").classList.remove("hidden");
-
-            $("timerHint").textContent =
-                "Считай про себя. Почувствуй момент.";
-
-            haptic("light");
-        }
-
-        gameFrame = requestAnimationFrame(update);
-    }
-
-    function stopTimer(now) {
-        if (!running || finished) return;
-
-        finished = true;
-        running = false;
-
-        cancelAnimationFrame(gameFrame);
-
-        const time = clamp(
-            Math.round((now - startTime) / 10),
-            0,
-            1000
-        );
-
-        const error = Math.abs(500 - time);
-
-        $("timerRing").classList.remove("blind");
-        $("timerMask").classList.add("hidden");
-
-        $("timerValue").textContent = fixed(time / 100);
-
-        $("timerHint").textContent =
-            "Отклонение: " + fixed(error / 100) + " сек.";
-
-        button.textContent = "ЗАФИКСИРОВАНО";
-        button.disabled = true;
-        button.classList.remove("danger");
-
-        haptic("medium");
-        sfx.hit();
-
-        if (error <= 3) {
-            burst(innerWidth / 2, innerHeight * .4, 40);
-        }
-
-        schedule(() => {
-            finishMatch({
-                value: time,
-                score: error
-            });
-        }, 850);
-    }
-
-    bindInstantButton(button, now => {
-        if (finished || match.finished) return;
-
-        if (!running) {
-            running = true;
-            startTime = now;
-
-            button.textContent = "СТОП";
-            button.classList.add("danger");
-
-            $("timerHint").textContent =
-                "Цель: 5.00 секунды";
-
-            sfx.start();
-            haptic("medium");
-
-            gameFrame = requestAnimationFrame(update);
-
-        } else {
-            stopTimer(now);
-        }
-    });
-}
-
-/* ==========================================
-   ИГРА 2 — МАТРИЦА ПАМЯТИ
-========================================== */
-
-function setupMemory() {
-    const match = currentMatch;
-
-    $("gameArea").innerHTML = `
-        <div class="game-label">02 / NEURAL GRID</div>
-
-        <h2>МАТРИЦА ПАМЯТИ</h2>
-
-        <p class="subtitle">
-            Запомни подсвеченные ячейки за 1.5 секунды.
-            Повтори их в любом порядке.
-        </p>
-
-        <div class="memory-top">
-            <span id="memoryRound">РАУНД 1 / 3</span>
-            <span class="cyan" id="memoryScore">0 ОЧКОВ</span>
-        </div>
-
-        <div class="progress">
-            <div id="memoryProgress"></div>
-        </div>
-
-        <div class="matrix" id="matrix"></div>
-
-        <div class="memory-status" id="memoryStatus">
-            Готов проверить память?
-        </div>
-
-        <div class="game-hint" id="memoryHint">
-            3 раунда • 4, 5 и 6 ячеек
-        </div>
-
-        <button class="primary" id="memoryStart">
-            НАЧАТЬ
-        </button>
-    `;
-
-    const cells = [];
-
-    let round = 0;
-    let totalScore = 0;
-    let totalCorrect = 0;
-
-    let phase = "ready";
-    let targets = new Set();
-    let chosen = new Set();
-
-    let roundCorrect = 0;
-    let started = 0;
-    let count = 4;
-
-    const previewTime = 1500;
-    const answerTime = 10000;
-
-    for (let i = 0; i < 25; i++) {
-        const cell = document.createElement("button");
-
-        cell.className = "cell";
-        cell.disabled = true;
-
-        cell.setAttribute(
-            "aria-label",
-            "Ячейка " + (i + 1)
-        );
-
-        cell.addEventListener("click", () => {
-            chooseCell(i);
-        });
-
-        $("matrix").appendChild(cell);
-        cells.push(cell);
-    }
-
-    function setProgress(value) {
-        const v = clamp(value, 0, 1);
-
-        $("memoryProgress").style.width =
-            (v * 100) + "%";
-
-        $("memoryProgress").style.background =
-            v > .5
-                ? "var(--cyan)"
-                : v > .25
-                    ? "var(--gold)"
-                    : "var(--pink)";
-    }
-
-    function beginRound() {
-        if (match.finished) return;
-
-        round++;
-
-        count = 3 + round;
-
-        phase = "preview";
-        targets = new Set();
-        chosen = new Set();
-        roundCorrect = 0;
-
-        while (targets.size < count) {
-            targets.add(randomInt(0, 24));
-        }
-
-        $("memoryRound").textContent =
-            "РАУНД " + round + " / 3";
-
-        $("memoryStatus").textContent =
-            "ЗАПОМНИ: " + count + " ЯЧЕЕК";
-
-        $("memoryStatus").style.color = "var(--cyan)";
-
-        $("memoryHint").textContent =
-            "Смотри внимательно!";
-
-        cells.forEach((cell, index) => {
-            cell.className = "cell";
-            cell.disabled = true;
-
-            if (targets.has(index)) {
-                cell.classList.add("lit");
-            }
-        });
-
-        started = performance.now();
-
-        sfx.start();
-        haptic("medium");
-
-        setProgress(1);
-
-        gameFrame = requestAnimationFrame(updateMemory);
-    }
-
-    function updateMemory(now) {
-        if (match.finished) return;
-
-        const elapsed = now - started;
-
-        if (phase === "preview") {
-            setProgress(1 - elapsed / previewTime);
-
-            if (elapsed >= previewTime) {
-                phase = "answer";
-
-                cells.forEach(cell => {
-                    cell.classList.remove("lit");
-                    cell.disabled = false;
-                });
-
-                $("memoryStatus").textContent =
-                    "ПОВТОРИ КОМБИНАЦИЮ";
-
-                $("memoryStatus").style.color = "#ffffff";
-
-                $("memoryHint").textContent =
-                    "Выбрано: 0 / " + count;
-
-                started = performance.now();
-
-                setProgress(1);
-                sfx.click();
-            }
-
-        } else if (phase === "answer") {
-            setProgress(1 - elapsed / answerTime);
-
-            if (elapsed >= answerTime) {
-                endRound(answerTime);
-                return;
-            }
-        } else {
-            return;
-        }
-
-        gameFrame = requestAnimationFrame(updateMemory);
-    }
-
-    function chooseCell(index) {
-        if (
-            phase !== "answer" ||
-            chosen.has(index) ||
-            match.finished
-        ) {
-            return;
-        }
-
-        const elapsed = performance.now() - started;
-
-        if (elapsed >= answerTime) {
-            endRound(answerTime);
-            return;
-        }
-
-        chosen.add(index);
-
-        const cell = cells[index];
-
-        cell.disabled = true;
-
-        if (targets.has(index)) {
-            roundCorrect++;
-
-            cell.classList.add("correct");
-
-            sfx.correct();
-            haptic("light");
-
-        } else {
-            cell.classList.add("wrong");
-
-            sfx.error();
-            haptic("error");
-            shake();
-        }
-
-        $("memoryHint").textContent =
-            "Выбрано: " + chosen.size + " / " + count;
-
-        if (chosen.size === count) {
-            endRound(elapsed);
-        }
-    }
-
-    function endRound(elapsed) {
-        if (phase !== "answer") return;
-
-        phase = "result";
-
-        cancelAnimationFrame(gameFrame);
-
-        cells.forEach((cell, index) => {
-            cell.disabled = true;
-
-            if (
-                targets.has(index) &&
-                !chosen.has(index)
-            ) {
-                cell.classList.add("missed");
-            }
-        });
-
-        const bonus = Math.round(
-            Math.max(0, answerTime - elapsed)
-            / 100 * roundCorrect / count
-        );
-
-        const score = roundCorrect * 100 + bonus;
-
-        totalScore += score;
-        totalCorrect += roundCorrect;
-
-        $("memoryScore").textContent =
-            totalScore + " ОЧКОВ";
-
-        $("memoryStatus").textContent =
-            roundCorrect + " / " + count +
-            " ВЕРНО • +" + score;
-
-        $("memoryStatus").style.color =
-            roundCorrect === count
-                ? "var(--green)"
-                : "var(--gold)";
-
-        $("memoryHint").textContent =
-            "Бонус за скорость: +" + bonus;
-
-        if (roundCorrect === count) {
-            sfx.found();
-            haptic("success");
-
-            burst(
-                innerWidth / 2,
-                innerHeight * .5,
-                25
-            );
-        }
-
-        setProgress(0);
-
-        schedule(() => {
-            if (round < 3) {
-                beginRound();
-            } else {
-                finishMatch({
-                    value: totalScore,
-                    score: totalScore,
-                    correct: totalCorrect
-                });
-            }
-        }, 1300);
-    }
-
-    $("memoryStart").addEventListener("click", () => {
-        if (phase !== "ready") return;
-
-        $("memoryStart").classList.add("hidden");
-
-        beginRound();
-    });
-}
-
-/* ==========================================
-   ИГРА 3 — КИБЕР-СНАЙПЕР
-========================================== */
-
-function setupSniper() {
-    const match = currentMatch;
-
-    $("gameArea").innerHTML = `
-        <div class="game-label">03 / PRECISION STRIKE</div>
-
-        <h2>КИБЕР-СНАЙПЕР</h2>
-
-        <p class="subtitle">
-            Нажми, когда луч окажется
-            в <b class="gold">золотой зоне</b>.
-            Чем ближе к центру, тем больше очков.
-        </p>
-
-        <div class="sniper-score" id="sniperScore">0</div>
-
-        <div class="eyebrow">ОЧКИ</div>
-
-        <div class="shots" id="shots">
-            <div class="shot"></div>
-            <div class="shot"></div>
-            <div class="shot"></div>
-            <div class="shot"></div>
-            <div class="shot"></div>
-        </div>
-
-        <div class="sniper-arena">
-
-            <div class="sniper-track" id="sniperTrack">
-                <div class="target" id="target"></div>
-                <div class="beam" id="beam"></div>
-            </div>
-
-            <div class="sniper-feedback" id="sniperFeedback">
-                ГОТОВ К ВЫСТРЕЛУ?
-            </div>
-
-            <div class="game-hint" id="sniperHint">
-                5 попыток • До 150 очков за попадание
-            </div>
-
-        </div>
-
-        <button class="primary game-action" id="fireButton">
-            НАЧАТЬ
-        </button>
-    `;
-
-    const button = $("fireButton");
-
-    const shots = Array.from(
-        document.querySelectorAll("#shots .shot")
-    );
-
-    let phase = "ready";
-    let attempts = 0;
-    let hits = 0;
-    let score = 0;
-
-    let targetCenter = .5;
-    let targetWidth = .22;
-    let speed = 1.04;
-    let startTime = 0;
-    let direction = 1;
-
-    function renderTarget() {
-        $("target").style.width =
-            targetWidth * 100 + "%";
-
-        $("target").style.left =
-            (targetCenter - targetWidth / 2) * 100 + "%";
-    }
-
-    renderTarget();
-
-    function beamPosition(now) {
-        const elapsed = Math.max(0, now - startTime) / 1000;
-
-        const movement = (elapsed * speed) % 2;
-
-        const position =
-            movement <= 1
-                ? movement
-                : 2 - movement;
-
-        return direction === 1
-            ? position
-            : 1 - position;
-    }
-
-    function updateBeam(now) {
-        if (phase !== "running" || match.finished) {
-            return;
-        }
-
-        const position = beamPosition(now);
-
-        $("beam").style.left =
-            position * 100 + "%";
-
-        if (now - startTime >= 8000) {
-            fire(now, true);
-            return;
-        }
-
-        gameFrame = requestAnimationFrame(updateBeam);
-    }
-
-    function beginShot() {
-        if (match.finished) return;
-
-        phase = "running";
-
-        targetWidth = Math.max(
-            .085,
-            .22 - hits * .028
-        );
-
-        speed = 1.04 + hits * .17;
-
-        targetCenter = random(.22, .78);
-        direction = Math.random() < .5 ? -1 : 1;
-
-        renderTarget();
-
-        shots[attempts].classList.add("current");
-
-        $("sniperFeedback").textContent =
-            "ВЫСТРЕЛ " + (attempts + 1) + " / 5";
-
-        $("sniperFeedback").style.color = "#ffffff";
-
-        $("sniperHint").textContent =
-            "Скорость ×" + speed.toFixed(1) +
-            " • На выстрел 8 секунд";
-
-        button.disabled = false;
-        button.textContent = "ОГОНЬ";
-        button.classList.add("danger");
-
-        startTime = performance.now();
-
-        sfx.start();
-
-        gameFrame = requestAnimationFrame(updateBeam);
-    }
-
-    function fire(now, timeout = false) {
-        if (phase !== "running" || match.finished) {
-            return;
-        }
-
-        phase = "feedback";
-
-        cancelAnimationFrame(gameFrame);
-
-        button.disabled = true;
-
-        const position = beamPosition(now);
-
-        $("beam").style.left = position * 100 + "%";
-
-        const distance = Math.abs(
-            position - targetCenter
-        );
-
-        const hit =
-            !timeout &&
-            now - startTime < 8000 &&
-            distance <= targetWidth / 2;
-
-        shots[attempts].classList.remove("current");
-
-        if (hit) {
-            hits++;
-
-            const precision =
-                1 - distance / (targetWidth / 2);
-
-            const gained =
-                100 + Math.round(precision * 50);
-
-            score += gained;
-
-            shots[attempts].classList.add("hit");
-
-            $("sniperFeedback").textContent =
-                precision > .85
-                    ? "ИДЕАЛЬНО! +" + gained
-                    : "ПОПАДАНИЕ! +" + gained;
-
-            $("sniperFeedback").style.color =
-                "var(--green)";
-
-            $("sniperHint").textContent =
-                "Точность: " +
-                Math.round(precision * 100) + "%";
-
-            sfx.hit();
-            haptic("success");
-
-            const rect =
-                $("sniperTrack").getBoundingClientRect();
-
-            burst(
-                rect.left + rect.width * position,
-                rect.top + rect.height / 2,
-                28
-            );
-
-        } else {
-            shots[attempts].classList.add("miss");
-
-            $("sniperFeedback").textContent =
-                timeout ? "ВРЕМЯ ВЫШЛО" : "ПРОМАХ";
-
-            $("sniperFeedback").style.color =
-                "var(--pink)";
-
-            $("sniperHint").textContent =
-                "Следующий выстрел будет лучше";
-
-            sfx.error();
-            haptic("error");
-            shake();
-        }
-
-        attempts++;
-
-        $("sniperScore").textContent = score;
-
-        schedule(() => {
-            if (attempts >= 5) {
-                finishMatch({
-                    value: score,
-                    score,
-                    hits
-                });
-            } else {
-                beginShot();
-            }
-        }, 850);
-    }
-
-    bindInstantButton(button, now => {
-        if (phase === "ready") {
-            beginShot();
-        } else if (phase === "running") {
-            fire(now);
-        }
-    });
-}
-
-/* ==========================================
-   ЗАВЕРШЕНИЕ МАТЧА
-========================================== */
-
-function finishMatch(playerResult, surrendered = false) {
-    const match = currentMatch;
-
-    if (!match || match.finished) return;
-
-    match.finished = true;
-
-    cleanupGame();
-
-    const botResult = match.botResult;
-
-    let outcome;
-
-    if (surrendered) {
-        outcome = "lose";
-
-    } else if (playerResult.score === botResult.score) {
-        outcome = "draw";
-
-    } else if (match.game === "timer") {
-        outcome = playerResult.score < botResult.score
-            ? "win"
-            : "lose";
-
-    } else {
-        outcome = playerResult.score > botResult.score
-            ? "win"
-            : "lose";
-    }
-
-    const win = outcome === "win";
-    const draw = outcome === "draw";
-
-    const payout = win
-        ? Math.round(match.bet * 1.8)
-        : draw
-            ? match.bet
-            : 0;
-
-    const oldBalance = data.balance;
-
-    data.balance += payout;
-    data.games++;
-    data.pending = false;
-
-    if (win) {
-        data.wins++;
-        data.streak++;
-
-        data.rating += [14, 22, 32][match.difficulty];
-
-    } else if (!draw) {
-        data.streak = 0;
-
-        data.rating = Math.max(
-            100,
-            data.rating - 12
-        );
-    }
-
-    saveData();
-
-    previousMatch = {
-        game: match.game,
-        bet: match.bet,
-        difficulty: match.difficulty,
-        bot: { ...match.bot }
-    };
-
-    $("resultPlayerName").textContent = playerName;
-
-    $("resultBotName").textContent =
-        match.bot.name + " • БОТ";
-
-    $("resultBox").className =
-        "result-box glass " + outcome;
-
-    $("resultSymbol").textContent =
-        win ? "★" : draw ? "=" : "×";
-
-    const color = win
-        ? "var(--gold)"
-        : draw
-            ? "var(--cyan)"
-            : "var(--pink)";
-
-    $("resultEmblem").style.color = color;
-    $("resultTitle").style.color = color;
-
-    $("resultTitle").textContent = win
-        ? "ПОБЕДА!"
-        : draw
-            ? "НИЧЬЯ!"
-            : "ПОРАЖЕНИЕ";
-
-    $("resultSubtitle").textContent =
-        GAME_NAMES[match.game] +
-        " • " +
-        DIFFICULTIES[match.difficulty];
-
-    if (match.game === "timer") {
-        $("playerScore").textContent = surrendered
-            ? "—"
-            : fixed(playerResult.value / 100);
-
-        $("botScore").textContent =
-            fixed(botResult.value / 100);
-
-        $("playerDetail").textContent = surrendered
-            ? "СДАЛСЯ"
-            : "ОШИБКА " +
-                fixed(playerResult.score / 100) + " С";
-
-        $("botDetail").textContent =
-            "ОШИБКА " +
-            fixed(botResult.score / 100) + " С";
-
-        const difference = Math.abs(
-            playerResult.score - botResult.score
-        );
-
-        $("resultDifference").textContent =
-            "Разница в точности: " +
-            fixed(difference / 100) + " сек.";
-
-    } else {
-        $("playerScore").textContent = surrendered
-            ? "—"
-            : playerResult.score;
-
-        $("botScore").textContent = botResult.score;
-
-        if (match.game === "memory") {
-            $("playerDetail").textContent = surrendered
-                ? "СДАЛСЯ"
-                : playerResult.correct + " / 15 ВЕРНО";
-
-            $("botDetail").textContent =
-                botResult.correct + " / 15 ВЕРНО";
-
-        } else {
-            $("playerDetail").textContent = surrendered
-                ? "СДАЛСЯ"
-                : playerResult.hits + " / 5 ПОПАДАНИЙ";
-
-            $("botDetail").textContent =
-                botResult.hits + " / 5 ПОПАДАНИЙ";
-        }
-
-        $("resultDifference").textContent =
-            "Разница: " +
-            Math.abs(playerResult.score - botResult.score) +
-            " очков";
-    }
-
-    if (surrendered) {
-        $("resultDifference").textContent =
-            "Ты досрочно завершил матч.";
-    }
-
-    $("rewardLabel").textContent = win
-        ? "НАЧИСЛЕНО ×1.8"
-        : draw
-            ? "ВОЗВРАТ СТАВКИ"
-            : "ПОТЕРЯНО";
-
-    $("rewardValue").style.color = color;
-
-    $("rewardValue").textContent = win
-        ? "+" + payout + " CR"
-        : draw
-            ? "+" + match.bet + " CR"
-            : "−" + match.bet + " CR";
-
-    $("rewardInfo").textContent = win
-        ? "Чистая прибыль: +" +
-            (payout - match.bet) +
-            " CR • Серия: " + data.streak
-
-        : draw
-            ? "Баланс не изменился"
-
-            : "Попробуй ещё раз. Ты сможешь!";
-
-    $("rematchButton").disabled =
-        data.balance < match.bet;
-
-    $("rematchButton").textContent =
-        data.balance >= match.bet
-            ? "РЕВАНШ • " + match.bet + " CR"
-            : "НЕДОСТАТОЧНО КРЕДИТОВ";
-
-    updateProfile();
-
-    showScreen("result");
-
-    animateBalance(oldBalance, data.balance);
-
-    if (win) {
-        sfx.victory();
-        haptic("success");
-        burst(innerWidth / 2, innerHeight * .32, 140);
-
-        schedule(() => {
-            burst(innerWidth * .2, innerHeight * .45, 45);
-            burst(innerWidth * .8, innerHeight * .45, 45);
-        }, 260);
-
-    } else if (draw) {
-        sfx.found();
-        haptic("medium");
-
-    } else {
-        sfx.defeat();
-        haptic("error");
-        shake();
-    }
-}
-
-/* ==========================================
-   ВЫХОД ИЗ МАТЧА
-========================================== */
-
-function openExitDialog() {
-    if (
-        currentScreen !== "game" ||
-        !currentMatch ||
-        currentMatch.finished
-    ) {
-        return;
-    }
-
-    if (!$("exitDialog").open) {
-        $("exitDialog").showModal();
-    }
-}
-
-$("exitButton").addEventListener("click", () => {
-    buttonFeedback();
-    openExitDialog();
-});
-
-$("cancelExit").addEventListener("click", () => {
-    $("exitDialog").close();
-    buttonFeedback();
-});
-
-$("confirmExit").addEventListener("click", () => {
-    $("exitDialog").close();
-
-    finishMatch({
-        value: 0,
-        score: 0,
-        correct: 0,
-        hits: 0
-    }, true);
-});
-
-/* ==========================================
-   ПЕРВЫЙ ЗАПУСК
-========================================== */
-
-renderSound();
-renderMenu();
-showScreen("menu");
+$("exit").onclick=askExit;
+
+$("cancelExit").onclick=()=>{
+ $("exitDialog").close();
+ click();
+};
+
+$("confirmExit").onclick=()=>{
+ $("exitDialog").close();
+
+ finish(0,{
+  lose:true,
+  label:"—",
+  description:"Матч завершён досрочно."
+ });
+};
+
+/* ПЕРВЫЙ ЗАПУСК */
+
+$("username").textContent=username;
+$("wallet").textContent=money(data.balance);
+soundUI();
+stats();
+renderCards();
+show("lobby");
 
 </script>
 
